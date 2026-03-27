@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<title>EstudoApp — Plataforma Completa de Estudos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — EstudoApp v3
+═══════════════════════════════════════════ */
+:root {
+  --bg:#060e1c; --bg2:#09152a; --bg3:#0d1d3a;
+  --sf:#112040; --sf2:#182d56; --sf3:#1e3468;
+  --glass:rgba(11,21,42,.85); --glass2:rgba(17,32,64,.65);
+  --bdr:rgba(70,130,255,.12); --bdr2:rgba(70,130,255,.26);
+
+  --b1:#1d4ed8; --b2:#2563eb; --b3:#3b82f6; --b4:#60a5fa; --b5:#93c5fd;
+  --t1:#0f9488; --t2:#14b8a6; --t3:#2dd4bf; --t4:#5eead4;
+  --g1:#15803d; --g2:#16a34a; --g3:#22c55e; --g4:#4ade80;
+  --a1:#b45309; --a2:#d97706; --a3:#f59e0b; --a4:#fcd34d;
+  --r1:#be185d; --r2:#e11d48; --r3:#f43f5e; --r4:#fb7185;
+  --v1:#5b21b6; --v2:#7c3aed; --v3:#8b5cf6; --v4:#a78bfa;
+  --ind1:#1e3a8a; --ind2:#1d4ed8; --ind3:#3b82f6;
+
+  --tx1:#eef4ff; --tx2:#9ab8e8; --tx3:#5876b0; --tx4:#334d80;
+
+  --r:18px; --rs:12px; --rx:8px;
+  --sh:0 6px 28px rgba(0,0,0,.42); --shl:0 16px 56px rgba(0,0,0,.55);
+  --gw:0 0 30px rgba(37,99,235,.32); --gt:0 0 28px rgba(20,184,166,.28);
+
+  --ff:'Outfit',sans-serif; --fs:'Fraunces',serif;
+  --sb:max(18px,env(safe-area-inset-bottom));
+  --st:max(14px,env(safe-area-inset-top));
+}
+[data-light]{
+  --bg:#f0f5ff; --bg2:#e5eeff; --bg3:#dbe8ff;
+  --sf:#fff; --sf2:#f4f8ff; --sf3:#eaf1ff;
+  --glass:rgba(255,255,255,.9); --glass2:rgba(240,246,255,.75);
+  --bdr:rgba(29,78,216,.13); --bdr2:rgba(29,78,216,.26);
+  --tx1:#0a1630; --tx2:#1e3a6e; --tx3:#4a68a8; --tx4:#8aaad8;
+  --sh:0 3px 16px rgba(29,78,216,.1); --shl:0 10px 36px rgba(29,78,216,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;-webkit-text-size-adjust:100%}
+body{font-family:var(--ff);background:var(--bg);color:var(--tx1);font-size:15px;line-height:1.6;transition:background .35s,color .35s}
+#app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media(min-width:480px){#app{box-shadow:0 0 100px rgba(0,0,0,.65)}}
+
+/* ── Orbs ── */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.14;transition:opacity .5s}
+.o1{width:340px;height:340px;background:var(--b2);top:-100px;right:-90px}
+.o2{width:270px;height:270px;background:var(--t1);bottom:130px;left:-90px}
+.o3{width:220px;height:220px;background:var(--v2);top:42%;right:-70px;opacity:.09}
+
+/* ── Screen ── */
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;padding-bottom:calc(var(--sb) + 70px)}
+.scr::-webkit-scrollbar{display:none}
+
+/* ── Bottom nav ── */
+.bnav{position:relative;z-index:50;flex-shrink:0;background:var(--glass);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-top:1px solid var(--bdr);display:flex;padding:8px 0 var(--sb)}
+.bi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;cursor:pointer;transition:all .2s;border-radius:var(--rx);position:relative}
+.bi .ic{font-size:19px;transition:transform .2s}
+.bi .lb{font-size:9px;font-weight:700;letter-spacing:.01em;transition:color .2s}
+.bi.on .ic{transform:scale(1.2)}
+.bi.on .lb{color:var(--b4)}
+.bi:not(.on) .ic,.bi:not(.on) .lb{color:var(--tx3)}
+.bi-pip{width:4px;height:4px;background:var(--b4);border-radius:50%;position:absolute;bottom:1px;opacity:0;transition:opacity .2s}
+.bi.on .bi-pip{opacity:1}
+
+/* ── Cards ── */
+.card{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--r);padding:17px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.card-g{background:var(--glass2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.card-gw{box-shadow:var(--gw);border-color:var(--bdr2)}
+.card-gt{box-shadow:var(--gt);border-color:rgba(20,184,166,.25)}
+
+/* ── Btn ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--ff);font-weight:700;font-size:13px;padding:11px 18px;border-radius:50px;border:none;cursor:pointer;transition:all .22s;letter-spacing:.01em;text-decoration:none;-webkit-user-select:none;white-space:nowrap}
+.bp{background:linear-gradient(135deg,var(--b2) 0%,var(--t1) 100%);color:#fff;box-shadow:0 4px 20px rgba(29,78,216,.38)}
+.bp:active{transform:scale(.97)}
+.bs{background:var(--sf2);border:1px solid var(--bdr);color:var(--tx2)}
+.bg{background:transparent;color:var(--tx2)}
+.bfull{width:100%}
+.bsm{font-size:11px;padding:7px 13px}
+
+/* ── Badge ── */
+.bdg{display:inline-flex;align-items:center;gap:4px;font-family:var(--ff);font-size:9px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:50px}
+.bav{background:rgba(34,197,94,.12);color:var(--g4);border:1px solid rgba(34,197,94,.2)}
+.blk{background:rgba(88,118,176,.12);color:var(--tx3);border:1px solid rgba(88,118,176,.18)}
+.bdn{background:rgba(20,184,166,.12);color:var(--t3);border:1px solid rgba(20,184,166,.2)}
+.bsn{background:rgba(245,158,11,.12);color:var(--a4);border:1px solid rgba(245,158,11,.2)}
+.bnt{background:rgba(37,99,235,.13);color:var(--b4);border:1px solid rgba(37,99,235,.22)}
+.bmn{background:rgba(180,83,9,.12);color:#fbbf24;border:1px solid rgba(180,83,9,.22)}
+
+/* ── Label ── */
+.sl{font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:10px}
+
+/* ── Input ── */
+.inp{width:100%;background:var(--sf2);border:1.5px solid var(--bdr);border-radius:var(--rs);padding:12px 14px;color:var(--tx1);font-family:var(--ff);font-size:14px;outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--b3)}
+.inp::placeholder{color:var(--tx3)}
+
+/* ── TA ── */
+.ta{width:100%;min-height:110px;background:var(--sf2);border:1.5px solid var(--bdr);border-radius:var(--rs);padding:12px 14px;color:var(--tx1);font-family:var(--ff);font-size:14px;outline:none;resize:none;line-height:1.7;transition:border-color .2s}
+.ta:focus{border-color:var(--b3)}
+.ta::placeholder{color:var(--tx3)}
+
+/* ── Toggle ── */
+.tog{width:46px;height:25px;background:var(--sf2);border-radius:13px;cursor:pointer;position:relative;border:1px solid var(--bdr);transition:background .28s;flex-shrink:0}
+.tog.on{background:var(--b2)}
+.tk{width:19px;height:19px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .28s cubic-bezier(.34,1.56,.64,1);box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.tog.on .tk{transform:translateX(21px)}
+
+/* ── Stat ── */
+.stat{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--rs);padding:14px;display:flex;flex-direction:column;gap:2px}
+.sv{font-family:var(--ff);font-weight:900;font-size:24px}
+.sl2{font-size:10px;color:var(--tx3);font-weight:700}
+
+/* ── Ring ── */
+.rsv{transform:rotate(-90deg)}
+.rtr{fill:none;stroke:var(--sf2)}
+.rfi{fill:none;stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
+
+/* ── YT ── */
+.ytwrap{position:relative;width:100%;padding-top:56.25%;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:var(--shl)}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ── Insight blocks ── */
+.ins{background:linear-gradient(135deg,rgba(29,78,216,.07),rgba(20,184,166,.06));border:1px solid rgba(37,99,235,.17);border-left:3px solid var(--b4);border-radius:var(--rs);padding:14px}
+.apl{background:linear-gradient(135deg,rgba(21,128,61,.06),rgba(20,184,166,.06));border:1px solid rgba(34,197,94,.14);border-left:3px solid var(--g3);border-radius:var(--rs);padding:14px}
+
+/* ── Tag ── */
+.tg{display:inline-flex;align-items:center;background:rgba(37,99,235,.09);border:1px solid rgba(37,99,235,.15);border-radius:50px;padding:3px 9px;font-size:10px;font-weight:800;color:var(--b5);font-family:var(--ff)}
+
+/* ── Progress bar ── */
+.pb{height:5px;background:var(--sf2);border-radius:3px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--b3),var(--t2));border-radius:3px;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+
+/* ── Divider ── */
+.dvd{height:1px;background:var(--bdr);margin:14px 0}
+
+/* ── Streak badge ── */
+.strk{display:inline-flex;align-items:center;gap:5px;background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.22);border-radius:50px;padding:4px 12px;font-family:var(--ff);font-weight:800;font-size:12px;color:var(--a3)}
+
+/* ── Countdown ── */
+.cd{font-family:var(--ff);font-weight:900;background:linear-gradient(135deg,var(--b4),var(--t3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em}
+
+/* ── Toast ── */
+#toast{position:fixed;top:calc(var(--st) + 8px);left:50%;transform:translateX(-50%) translateY(-65px);background:var(--sf);border:1px solid var(--bdr2);border-radius:50px;padding:10px 18px;font-family:var(--ff);font-weight:700;font-size:12px;color:var(--tx1);box-shadow:var(--shl);z-index:600;white-space:nowrap;transition:transform .36s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:7px}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── Animations ── */
+@keyframes fsu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes sld{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes bci{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+@keyframes shm{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.ai{animation:fsu .42s ease both}
+.flt{animation:flt 3.2s ease-in-out infinite}
+
+/* ── Modal / Sheet ── */
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.74);backdrop-filter:blur(12px);z-index:200;display:flex;flex-direction:column;justify-content:flex-end;animation:fi .2s ease}
+.sht{background:var(--bg2);border-radius:24px 24px 0 0;padding:22px 18px var(--sb);max-height:94vh;overflow-y:auto;animation:sld .32s cubic-bezier(.34,1.15,.64,1)}
+.sht::-webkit-scrollbar{display:none}
+.hdl{width:34px;height:4px;background:var(--tx4);border-radius:2px;margin:0 auto 18px}
+.center-modal{justify-content:center;align-items:center;padding:0 16px}
+.cbox{background:var(--bg2);border-radius:var(--r);padding:28px 20px;width:100%;max-width:360px;text-align:center;animation:bci .38s ease;max-height:90vh;overflow-y:auto}
+.cbox::-webkit-scrollbar{display:none}
+
+/* ── Celebrate ── */
+.celwrap{position:fixed;inset:0;z-index:500;pointer-events:none;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);animation:fi .2s ease}
+.celbox{background:var(--sf);border:1px solid var(--bdr2);border-radius:var(--r);padding:30px 24px;text-align:center;box-shadow:var(--shl);animation:bci .4s cubic-bezier(.34,1.56,.64,1);pointer-events:auto;max-width:320px;width:90%}
+
+/* ── Login ── */
+.lbg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.lring{position:absolute;border-radius:50%;border:1px solid;animation:spn linear infinite;opacity:.08}
+.dcrd{background:var(--sf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:12px 13px;cursor:pointer;transition:all .2s;display:flex;justify-content:space-between;align-items:center}
+.dcrd:active{transform:scale(.98);border-color:var(--b3)}
+
+/* ── Method card ── */
+.mcrd{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--r);padding:15px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.mcrd:active{transform:scale(.99)}
+.mcrd-icon{width:44px;height:44px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;margin-bottom:10px}
+.diff-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
+
+/* ── Search bar ── */
+.srch{display:flex;align-items:center;background:var(--sf2);border:1.5px solid var(--bdr);border-radius:50px;padding:10px 16px;gap:9px;transition:border-color .2s}
+.srch:focus-within{border-color:var(--b3)}
+.srch input{flex:1;background:none;border:none;outline:none;font-family:var(--ff);font-size:14px;color:var(--tx1)}
+.srch input::placeholder{color:var(--tx3)}
+
+/* ── Filter chips ── */
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;font-family:var(--ff);font-size:11px;font-weight:800;padding:6px 13px;border-radius:50px;cursor:pointer;transition:all .2s;border:1px solid var(--bdr);color:var(--tx3);background:var(--sf2)}
+.chip.on{background:var(--b2);color:#fff;border-color:var(--b2);box-shadow:0 2px 12px rgba(37,99,235,.36)}
+
+/* ── Module grid ── */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mmod{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;cursor:pointer;transition:all .22s;display:flex;flex-direction:column;gap:8px;min-height:110px;position:relative;overflow:hidden}
+.mmod:active{transform:scale(.98)}
+.mmod-icon{font-size:28px}
+.mmod-title{font-family:var(--ff);font-weight:800;font-size:13px;line-height:1.3}
+.mmod-sub{font-size:11px;color:var(--tx3)}
+.mmod-badge{position:absolute;top:10px;right:10px}
+
+/* ── Quick tools ── */
+.qtool{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--rs);padding:13px 14px;cursor:pointer;display:flex;align-items:center;gap:11px;transition:all .2s}
+.qtool:active{transform:scale(.98)}
+
+/* ── Note card ── */
+.ncard{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--rs);padding:13px;margin-bottom:9px}
+.ntag{font-size:9px;font-weight:900;font-family:var(--ff);color:var(--b5);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+
+/* ── Journey card ── */
+.jcrd{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:10px;cursor:pointer;transition:all .2s}
+.jcrd:active{transform:scale(.99)}
+.jhead{height:82px;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative}
+.jbody{padding:13px 15px}
+
+/* ── Coming soon card ── */
+.scrd{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--rs);padding:13px 15px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+
+/* ── Quote card ── */
+.qcard{background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(20,184,166,.06));border:1px solid rgba(37,99,235,.18);border-radius:var(--r);padding:18px;animation:fi .6s ease}
+
+/* ── Thumb ── */
+.tmb{width:100%;aspect-ratio:16/9;border-radius:var(--rs);overflow:hidden;position:relative;background:var(--sf2)}
+.tmb img{width:100%;height:100%;object-fit:cover;display:block}
+.tmbov{position:absolute;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.playbtn{width:50px;height:50px;background:rgba(255,255,255,.94);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 18px rgba(0,0,0,.36);transition:transform .2s}
+.tmb:active .playbtn{transform:scale(.92)}
+
+/* ── Difficulty colors ── */
+.df-f{color:var(--g3)} .df-m{color:var(--a3)} .df-d{color:var(--r3)} .df-e{color:var(--v3)}
+
+/* ── Ribbon ── */
+.rib{position:absolute;top:10px;right:-6px;background:linear-gradient(135deg,var(--b2),var(--t1));color:#fff;font-size:9px;font-weight:900;padding:2px 10px;border-radius:50px}
+
+/* ── Empty ── */
+.empty{text-align:center;padding:44px 20px;color:var(--tx3)}
+.empty-icon{font-size:44px;margin-bottom:11px;opacity:.45}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div id="toast"><span id="ti">✨</span><span id="tm">OK</span></div>
+<div id="app"></div>
+
+<script>
+// ══════════════════════════════════════════════════
+// DEMO USERS
+// ══════════════════════════════════════════════════
+const DEMOS=[
+  {name:'Aluno Básico',login:'aluno@teste.com',senha:'123456',emoji:'📚',streak:3,plan:'Gratuito'},
+  {name:'Jornada Premium',login:'premium@teste.com',senha:'123456',emoji:'⭐',streak:12,plan:'Premium'},
+  {name:'Concurseiro',login:'concurso@teste.com',senha:'123456',emoji:'🏛️',streak:21,plan:'Premium'}
+];
+
+// ══════════════════════════════════════════════════
+// MOTIVATIONS — daily rotating
+// ══════════════════════════════════════════════════
+const MOTS=[
+  {t:'Um passo por vez também é progresso.',a:'EstudoApp'},
+  {t:'Você não precisa estudar perfeito, só precisa continuar.',a:'EstudoApp'},
+  {t:'Seu esforço de hoje reduz a dificuldade de amanhã.',a:'EstudoApp'},
+  {t:'Consistência vence intensidade.',a:'EstudoApp'},
+  {t:'Estudar melhor vale mais do que estudar por horas sem direção.',a:'EstudoApp'},
+  {t:'Cada lição é um tijolo na fundação do seu sucesso.',a:'EstudoApp'},
+  {t:'Quem volta sempre chega mais longe do que quem vai rápido.',a:'EstudoApp'},
+  {t:'O segredo não é a força de vontade — é a estrutura certa.',a:'EstudoApp'},
+  {t:'Pequenos avanços diários criam resultados que grandes surtos nunca alcançam.',a:'EstudoApp'},
+  {t:'Aprenda no seu ritmo. Evolua no seu tempo.',a:'EstudoApp'},
+  {t:'Revisar é tão importante quanto aprender pela primeira vez.',a:'EstudoApp'},
+  {t:'Seu cérebro precisa de repetição para transformar esforço em memória.',a:'EstudoApp'}
+];
+
+// ══════════════════════════════════════════════════
+// MAIN LESSONS
+// ══════════════════════════════════════════════════
+const LESSONS=[
+  {id:1,embedId:'XOL_0w3w8Ko',title:'Por que você não consegue estudar',duration:'18 min',tag:'Mentalidade',summary:'Descubra os bloqueios que impedem você de estudar e aprenda a superar a procrastinação.',keyInsight:'A raiz da procrastinação não é preguiça — é o cérebro evitando desconforto emocional.',apply:'Comprometa-se com apenas 5 minutos de foco. Remova distrações e observe o que acontece.'},
+  {id:2,embedId:'XOL_0w3w8Ko',title:'A técnica que triplica a retenção',duration:'22 min',tag:'Técnicas',summary:'Repetição espaçada para memorizar qualquer conteúdo de forma duradoura.',keyInsight:'Revisar quando você está quase esquecendo força o cérebro a consolidar a memória.',apply:'Agende revisões: 1 dia, 3 dias, 7 dias e 21 dias após estudar algo novo.'},
+  {id:3,embedId:'XOL_0w3w8Ko',title:'Ambiente ideal para estudos',duration:'16 min',tag:'Ambiente',summary:'O ambiente físico impacta diretamente sua concentração.',keyInsight:'Associar um local exclusivo ao estudo dispara automaticamente o estado de foco.',apply:'Designe um local específico. Remova objetos de lazer. Adicione boa iluminação.'},
+  {id:4,embedId:'XOL_0w3w8Ko',title:'Gestão do tempo: o método certo',duration:'25 min',tag:'Organização',summary:'Planeje sua rotina com blocos de trabalho e pausas estratégicas.',keyInsight:'Pausas regulares aumentam a produtividade total mais do que longas sessões seguidas.',apply:'Pomodoro: 25 min foco + 5 min pausa. Após 4 ciclos, pausa longa de 20-30 min.'},
+  {id:5,embedId:'XOL_0w3w8Ko',title:'Anotações que realmente funcionam',duration:'20 min',tag:'Anotações',summary:'Cornell, mapas mentais, notas atômicas — escolha o melhor para cada situação.',keyInsight:'Reescrever com suas próprias palavras força processamento em profundidade.',apply:'Use Método Cornell: divida a página em notas, dicas e resumo.'},
+  {id:6,embedId:'XOL_0w3w8Ko',title:'Entrar em estado de flow',duration:'19 min',tag:'Foco',summary:'O flow é o pico da produtividade. Aprenda a acessá-lo consistentemente.',keyInsight:'Flow acontece entre desafio e habilidade. Calibrar essa tensão é a chave.',apply:'Defina uma meta clara. Elimine notificações. Comece pelo maior desafio.'},
+  {id:7,embedId:'XOL_0w3w8Ko',title:'Como o cérebro retém informação',duration:'23 min',tag:'Ciência',summary:'Neurociência da memória: codificação, armazenamento e recuperação.',keyInsight:'A memória é reconstrutiva. Praticar a recuperação é mais poderoso que reler.',apply:'Feche o livro e escreva de memória tudo que lembra. Esse esforço é o que grava.'},
+  {id:8,embedId:'XOL_0w3w8Ko',title:'Consistência: o segredo do sucesso',duration:'17 min',tag:'Hábitos',summary:'Motivação é volátil. Consistência diferencia quem alcança resultados.',keyInsight:'Você não precisa de motivação — precisa de estrutura. Sistemas vencem a força de vontade.',apply:'Gatilho fixo + 15 minutos diários. Consistência importa mais que duração.'},
+  {id:9,embedId:'XOL_0w3w8Ko',title:'Estudar matérias difíceis sem desistir',duration:'21 min',tag:'Estratégia',summary:'Estratégias para enfrentar conteúdos complexos sem perder a motivação.',keyInsight:'A dificuldade sentida ao estudar muitas vezes indica que o aprendizado está acontecendo.',apply:'Divida em partes menores. Domine cada fragmento antes de avançar.'},
+  {id:10,embedId:'XOL_0w3w8Ko',title:'Montando sua jornada de estudos',duration:'24 min',tag:'Síntese',summary:'Integração de todas as técnicas em um plano personalizado.',keyInsight:'Aprendizado efetivo é uma jornada de sistemas, não de episódios isolados.',apply:'Integre: ambiente ideal + Pomodoro + repetição espaçada + active recall.'}
+];
+
+// ══════════════════════════════════════════════════
+// 100 STUDY METHODS
+// ══════════════════════════════════════════════════
+const CATS=['Memorização','Leitura','Revisão','Foco','Organização','Planejamento','Aprendizagem Ativa','Fixação','Provas','Procrastinação'];
+const CATICONS={'Memorização':'🧠','Leitura':'📖','Revisão':'🔄','Foco':'🎯','Organização':'📋','Planejamento':'📅','Aprendizagem Ativa':'⚡','Fixação':'📌','Provas':'📝','Procrastinação':'⏰'};
+const CATCOLORS={'Memorização':'rgba(124,58,237,.12)','Leitura':'rgba(37,99,235,.1)','Revisão':'rgba(20,184,166,.1)','Foco':'rgba(234,179,8,.1)','Organização':'rgba(16,185,129,.1)','Planejamento':'rgba(59,130,246,.1)','Aprendizagem Ativa':'rgba(239,68,68,.1)','Fixação':'rgba(168,85,247,.1)','Provas':'rgba(249,115,22,.1)','Procrastinação':'rgba(236,72,153,.1)'};
+const CATBORDERS={'Memorização':'rgba(124,58,237,.25)','Leitura':'rgba(37,99,235,.22)','Revisão':'rgba(20,184,166,.22)','Foco':'rgba(234,179,8,.22)','Organização':'rgba(16,185,129,.22)','Planejamento':'rgba(59,130,246,.22)','Aprendizagem Ativa':'rgba(239,68,68,.22)','Fixação':'rgba(168,85,247,.22)','Provas':'rgba(249,115,22,.22)','Procrastinação':'rgba(236,72,153,.22)'};
+
+// Difficulty: f=Fácil, m=Médio, d=Difícil, e=Expert
+const METHODS=[
+  // Memorização (12)
+  {id:1,title:'Palácio da Memória',cat:'Memorização',icon:'🏛️',diff:'d',tagline:'Lembre de listas enormes com facilidade',desc:'Associe informações a locais físicos imaginários para criar rotas de memória poderosas.',when:'Memorizar listas, sequências, vocabulário extenso.',how:'Imagine um local familiar. Coloque itens em pontos específicos. Percorra mentalmente.',example:'Para lembrar os planetas: cada um em um cômodo da sua casa.',tip:'Comece com 5 itens. Aumente progressivamente.',fav:false},
+  {id:2,title:'Flashcards Ativos',cat:'Memorização',icon:'🃏',diff:'f',tagline:'Revisão rápida e eficiente',desc:'Cartões com pergunta de um lado e resposta do outro, usados para auto-teste frequente.',when:'Vocabulário, fórmulas, datas, conceitos isolados.',how:'Escreva a pergunta em uma face e a resposta na outra. Teste a si mesmo sem olhar.',example:'Frente: "Capital da França?" — Verso: "Paris"',tip:'Use apps como Anki para automação com repetição espaçada.',fav:false},
+  {id:3,title:'Associação Visual',cat:'Memorização',icon:'🎨',diff:'f',tagline:'Imagens que grudam na memória',desc:'Vincule informações abstratas a imagens mentais vívidas e incomuns.',when:'Nomes, vocabulário de idiomas, conceitos abstratos.',how:'Crie uma imagem absurda ou engraçada ligando a nova palavra a algo familiar.',example:'Para lembrar "escória" associe a uma "escola de rios".',tip:'Quanto mais bizarra a imagem, mais forte a memória.',fav:false},
+  {id:4,title:'Acrônimos e Acrósticos',cat:'Memorização',icon:'🔤',diff:'f',tagline:'Siglas que simplificam listas',desc:'Crie palavras ou frases a partir das iniciais dos itens a memorizar.',when:'Listas de itens em ordem específica.',how:'Pegue a inicial de cada item e forme uma palavra ou frase memorável.',example:'HOMES para os Grandes Lagos: Huron, Ontario, Michigan, Erie, Superior.',tip:'Invente uma frase engraçada — ela gruda mais.',fav:false},
+  {id:5,title:'Chunking',cat:'Memorização',icon:'🧩',diff:'f',tagline:'Agrupe para memorizar mais',desc:'Divida informações longas em grupos menores e significativos.',when:'Números, senhas, sequências longas.',how:'Agrupe os elementos em blocos de 3-4 itens relacionados.',example:'123-456-789 ao invés de 123456789.',tip:'Crie significado nos grupos sempre que possível.',fav:false},
+  {id:6,title:'Repetição Espaçada',cat:'Memorização',icon:'⏱️',diff:'m',tagline:'Revise no momento certo',desc:'Revisar conteúdo em intervalos crescentes para maximizar a retenção a longo prazo.',when:'Qualquer conteúdo que precisa ser retido por muito tempo.',how:'Revise após 1 dia, depois 3, 7, 14 e 30 dias.',example:'Estudou hoje → revisa amanhã → em 3 dias → em 1 semana.',tip:'Use Anki ou Notion para agendar automaticamente.',fav:false},
+  {id:7,title:'Técnica da Rima',cat:'Memorização',icon:'🎵',diff:'f',tagline:'Música e ritmo fixam o conteúdo',desc:'Transforme informações em rimas ou músicas para facilitar a memorização.',when:'Regras gramaticais, fórmulas, sequências.',how:'Crie uma frase rimada com as informações-chave.',example:'"I before E, except after C" para ortografia em inglês.',tip:'Melodias conhecidas facilitam a criação.',fav:false},
+  {id:8,title:'Método das Histórias',cat:'Memorização',icon:'📚',diff:'m',tagline:'Narrativas que conectam conceitos',desc:'Crie uma narrativa conectando os elementos que precisa memorizar em sequência.',when:'Listas em ordem, processos históricos, etapas de procedimentos.',how:'Construa uma mini-história onde cada personagem representa um item da lista.',example:'Para as fases da mitose: "A célula entrou em casa, dividiu os móveis..."',tip:'Inclua emoções na história — elas aumentam a retenção.',fav:false},
+  {id:9,title:'Número-Forma',cat:'Memorização',icon:'🔢',diff:'d',tagline:'Transforme números em imagens',desc:'Associe cada dígito a uma forma visual específica para memorizar sequências numéricas.',when:'Números longos, PINs, datas importantes.',how:'Crie um sistema: 0=ovo, 1=vela, 2=cisne, etc. Crie cenas com essas imagens.',example:'347 = Martelo, Gancho, Bumerangue em uma cena.',tip:'Leva tempo criar o sistema, mas é permanente após pronto.',fav:false},
+  {id:10,title:'Revisão por Mapa Conceitual',cat:'Memorização',icon:'🗺️',diff:'m',tagline:'Visualize conexões entre conceitos',desc:'Após estudar, reconstrua o conteúdo em um mapa visual sem consultar o material.',when:'Conceitos com múltiplas conexões e interdependências.',how:'No centro escreva o tema. Ramifique com conceitos relacionados. Adicione conexões.',example:'Tema: Fotossíntese → luz, cloroplasto, CO2, glicose, água.',tip:'Faça sem o material primeiro, depois compare e corrija.',fav:false},
+  {id:11,title:'Técnica do Contexto',cat:'Memorização',icon:'🌍',diff:'f',tagline:'Contexto facilita a lembrança',desc:'Estude sempre no mesmo contexto em que será avaliado para ativar a memória dependente de estado.',when:'Provas, apresentações, situações avaliativas específicas.',how:'Simule as condições do exame durante o estudo.',example:'Se a prova é de manhã, estude de manhã nas semanas anteriores.',tip:'Sons ambientes similares também ajudam.',fav:false},
+  {id:12,title:'Auto-explicação',cat:'Memorização',icon:'🗣️',diff:'m',tagline:'Explique para gravar mais profundo',desc:'Explique o conteúdo estudado como se estivesse ensinando alguém durante a leitura.',when:'Textos complexos, conceitos novos, qualquer leitura.',how:'Pause após cada parágrafo e explique em voz alta o que entendeu.',example:'"Ok, esse parágrafo quer dizer que... a razão disso é..."',tip:'Grave áudios das explicações para revisar depois.',fav:false},
+
+  // Leitura (10)
+  {id:13,title:'Método SQ3R',cat:'Leitura',icon:'📖',diff:'m',tagline:'Leitura ativa em 5 etapas',desc:'Survey, Question, Read, Recite, Review — framework para leitura profunda e retenção.',when:'Livros didáticos, artigos longos, conteúdo técnico.',how:'Escaneie o texto → forme perguntas → leia → recite respostas → revise.',example:'Capítulo de biologia: olhe títulos, forme perguntas, leia respondendo-as.',tip:'Nunca pule a etapa de Recite — ela é a mais poderosa.',fav:false},
+  {id:14,title:'Leitura em Camadas',cat:'Leitura',icon:'🔍',diff:'m',tagline:'Do geral para o específico',desc:'Leia o mesmo texto três vezes com foco diferente em cada passagem.',when:'Textos densos, capítulos importantes, materiais complexos.',how:'1ª lida: panorama geral. 2ª: subtítulos e destaques. 3ª: leitura completa.',example:'Artigo científico: resumo→ introdução→ texto completo.',tip:'Na 1ª leitura não marque nada — apenas entenda a estrutura.',fav:false},
+  {id:15,title:'Skimming Estratégico',cat:'Leitura',icon:'⚡',diff:'f',tagline:'Extraia o essencial rapidamente',desc:'Técnica de leitura rápida focada nos elementos mais informativos do texto.',when:'Triagem inicial de material, textos muito longos.',how:'Leia título, primeiro e último parágrafo de cada seção, palavras em negrito.',example:'Em 5 minutos, identifique os 3 pontos principais do capítulo.',tip:'Use para decidir o que merece leitura completa.',fav:false},
+  {id:16,title:'Leitura com Intenção',cat:'Leitura',icon:'🎯',diff:'f',tagline:'Leia com propósito definido',desc:'Antes de ler, defina explicitamente o que quer extrair do texto.',when:'Toda leitura de estudo.',how:'Escreva 2-3 perguntas que quer que o texto responda antes de começar.',example:'"Após ler esse capítulo, quero entender: como X funciona, por que Y acontece."',tip:'Anote as respostas logo após encontrá-las.',fav:false},
+  {id:17,title:'Anotação Ativa',cat:'Leitura',icon:'✏️',diff:'f',tagline:'Leia interagindo com o texto',desc:'Dialogue com o texto: anote dúvidas, discordâncias, conexões nas margens.',when:'Leituras aprofundadas de material importante.',how:'Use símbolos: ★ importante, ? dúvida, ← conecta com X, ! surpreendente.',example:'Ao ler, anote ao lado: "Isso contradiz o cap. 2?" ou "Aplicar no trabalho!"',tip:'Releia suas anotações nas margens — são ouro para revisão.',fav:false},
+  {id:18,title:'Técnica da Pré-leitura',cat:'Leitura',icon:'👀',diff:'f',tagline:'Prepare o cérebro antes de ler',desc:'Antes de ler, explore o texto por 5 minutos para ativar conhecimentos prévios.',when:'Início de qualquer material novo.',how:'Olhe capa, sumário, títulos, figuras, resumos. Tente prever o conteúdo.',example:'Antes do capítulo: "O que eu já sei sobre esse assunto?"',tip:'Esse aquecimento mental acelera a absorção.',fav:false},
+  {id:19,title:'Leitura por Blocos',cat:'Leitura',icon:'📦',diff:'m',tagline:'Segmente para absorver melhor',desc:'Divida a leitura em blocos temáticos com pausas reflexivas entre eles.',when:'Textos longos, livros técnicos, material muito denso.',how:'Leia um bloco → pause → explique o que leu → avance.',example:'A cada 3 páginas: feche o livro e escreva 3 pontos lembrados.',tip:'Os pontos escritos se tornam seu resumo automático.',fav:false},
+  {id:20,title:'Sublinhar com Critério',cat:'Leitura',icon:'🖊️',diff:'f',tagline:'Destaque só o essencial',desc:'Sublinhe seletivamente apenas as ideias centrais, não tudo que parece importante.',when:'Leituras que serão revisadas depois.',how:'Máximo 1-2 frases por parágrafo. Prefira suas anotações ao texto original.',example:'Página densa: destaque apenas a conclusão de cada argumento.',tip:'Se está sublinhando mais de 20% do texto, está sublinhando demais.',fav:false},
+  {id:21,title:'Questionamento Socrático',cat:'Leitura',icon:'🤔',diff:'m',tagline:'Questione cada afirmação',desc:'Questione criticamente cada afirmação do texto: Por quê? Como? Qual evidência?',when:'Leituras críticas, filosofia, ciências sociais.',how:'A cada afirmação importante: "Qual evidência suporta isso? O que isso implica?"',example:'"O autor afirma X... mas qual é a evidência? Isso se aplica em Y contexto?"',tip:'Cria compreensão muito mais profunda que leitura passiva.',fav:false},
+  {id:22,title:'Síntese por Seção',cat:'Leitura',icon:'📝',diff:'m',tagline:'Resuma enquanto lê',desc:'Após cada seção, escreva uma síntese de 2-3 frases em suas próprias palavras.',when:'Livros didáticos, artigos, materiais que serão revisados.',how:'Ao fim de cada seção: escreva o ponto central + uma aplicação prática.',example:'"Essa seção diz que... A aplicação prática é..."',tip:'Essas sínteses se tornam um resumo completo ao final.',fav:false},
+
+  // Revisão (10)
+  {id:23,title:'Active Recall',cat:'Revisão',icon:'🔮',diff:'m',tagline:'Recupere antes de reler',desc:'Teste sua memória ativamente antes de consultar o material de revisão.',when:'Toda revisão de conteúdo já estudado.',how:'Feche tudo. Escreva ou fale tudo que lembra sobre o tema. Depois compare.',example:'"O que eu sei sobre a Revolução Francesa?" — escreva sem consultar.',tip:'Esse esforço de recuperação é o que fixa a memória de verdade.',fav:false},
+  {id:24,title:'Revisão Espaçada Inteligente',cat:'Revisão',icon:'📅',diff:'m',tagline:'Intervalos que maximizam retenção',desc:'Revise conteúdos em intervalos cientificamente calculados para otimizar a memória.',when:'Qualquer conteúdo a longo prazo.',how:'Após aprender: revise em 1, 3, 7, 14, 30 dias.',example:'Fórmula de física: revise amanhã, depois sexta, depois em 2 semanas.',tip:'O Anki automatiza esse processo de forma inteligente.',fav:false},
+  {id:25,title:'Revisão por Erro',cat:'Revisão',icon:'❌',diff:'m',tagline:'Aprenda com o que erra',desc:'Mantenha um registro dos erros cometidos em provas e exercícios para revisão focada.',when:'Após provas, simulados, exercícios avaliados.',how:'Anote todos os erros. Entenda a causa. Revise especificamente esse ponto.',example:'Caderno de erros: questão, resposta dada, resposta certa, motivo do erro.',tip:'Revise o caderno de erros 2 dias antes de qualquer prova.',fav:false},
+  {id:26,title:'Checklist de Revisão',cat:'Revisão',icon:'✅',diff:'f',tagline:'Nunca esqueça um tópico',desc:'Crie checklists de revisão por disciplina para garantir cobertura completa.',when:'Preparação para provas, organização de revisões.',how:'Liste todos os tópicos da disciplina. Marque conforme revisa. Foque nos pendentes.',example:'Biologia: [✓] Célula [✓] DNA [ ] Mitose [ ] Meiose...',tip:'Atualizar o checklist ao revisar já é uma forma de revisão.',fav:false},
+  {id:27,title:'Técnica da Folha em Branco',cat:'Revisão',icon:'📄',diff:'m',tagline:'Despeje tudo que sabe',desc:'Pegue uma folha em branco e escreva tudo que sabe sobre um tema sem consultar nada.',when:'Revisão geral de um tópico, véspera de prova.',how:'Escreva tudo por 10-15 minutos. Depois compare com o material e corrija lacunas.',example:'Folha sobre "Sistema Nervoso": escreva tudo por 10 min sem consulta.',tip:'As lacunas reveladas são exatamente o que precisa revisar.',fav:false},
+  {id:28,title:'Revisão em Espiral',cat:'Revisão',icon:'🌀',diff:'m',tagline:'Retorne sempre ao essencial',desc:'Revise os temas centrais com frequência crescente conforme a prova se aproxima.',when:'Preparação para provas e concursos.',how:'Semanas antes: revisão geral. Semana anterior: tópicos importantes. Véspera: pontos críticos.',example:'3 semanas antes: tudo. 1 semana antes: 70%. Véspera: 20% mais denso.',tip:'Crie camadas de revisão, não apenas uma única rodada.',fav:false},
+  {id:29,title:'Método das Perguntas',cat:'Revisão',icon:'❓',diff:'f',tagline:'Transforme notas em perguntas',desc:'Converta todas as suas anotações em perguntas e responda sem consultar.',when:'Revisão de anotações de aula ou livros.',how:'Para cada afirmação nas notas, crie uma pergunta correspondente.',example:'"A fotossíntese ocorre nos cloroplastos" → "Onde ocorre a fotossíntese?"',tip:'As perguntas podem virar flashcards para revisão futura.',fav:false},
+  {id:30,title:'Revisão em Pares',cat:'Revisão',icon:'👥',diff:'f',tagline:'Aprenda ensinando e sendo ensinado',desc:'Revise com outra pessoa: um explica, o outro questiona e depois invertem.',when:'Revisão de conteúdo denso, preparação para provas em grupo.',how:'Pessoa A explica um tópico. Pessoa B faz perguntas. Depois invertem os papéis.',example:'Dois colegas revisando Química: um explica Mol, o outro questiona.',tip:'Mesmo sem par, imagine que está ensinando alguém.',fav:false},
+  {id:31,title:'Resumo de Uma Página',cat:'Revisão',icon:'📃',diff:'m',tagline:'A essência em um só lugar',desc:'Condense toda a matéria de um tópico em apenas uma página.',when:'Revisão pré-prova, síntese de capítulos longos.',how:'Selecione apenas os pontos mais importantes. Use tabelas, diagramas, bullets.',example:'Toda a matéria de Biologia Celular em uma folha A4.',tip:'O processo de condensar já é uma revisão poderosa.',fav:false},
+  {id:32,title:'Autoavaliação Formativa',cat:'Revisão',icon:'📊',diff:'f',tagline:'Avalie seu próprio desempenho',desc:'Após cada sessão, avalie seu nível de compreensão em cada tópico estudado.',when:'Após toda sessão de estudo.',how:'Classifique cada tópico: ✓ domino / ~ entendo razoavelmente / ✗ preciso revisar.',example:'Lista de tópicos de Matemática com status após a sessão.',tip:'Foque as próximas sessões nos tópicos classificados como ✗.',fav:false},
+
+  // Foco (10)
+  {id:33,title:'Técnica Pomodoro',cat:'Foco',icon:'🍅',diff:'f',tagline:'25 min de foco + 5 de pausa',desc:'Alterne entre blocos de foco intenso e pausas curtas para máxima produtividade.',when:'Qualquer sessão de estudo.',how:'25 min de foco total → 5 min de pausa → repita. A cada 4 ciclos, pausa de 20-30 min.',example:'4 pomodoros = 2 horas de estudo com 100% de foco.',tip:'Escreva o que vai fazer antes de iniciar o temporizador.',fav:false},
+  {id:34,title:'Sessões Profundas (Deep Work)',cat:'Foco',icon:'🌊',diff:'d',tagline:'Foco sem interrupções por horas',desc:'Blocos longos de trabalho cognitivo intenso sem nenhuma interrupção.',when:'Tarefas complexas que exigem máxima concentração.',how:'Reserve 2-4 horas. Desligue tudo. Trabalhe em uma única tarefa complexa.',example:'Resolução de 20 questões difíceis de Matemática sem interrupção.',tip:'Comece com 90 min e aumente gradualmente.',fav:false},
+  {id:35,title:'Foco por Ambiente',cat:'Foco',icon:'🏠',diff:'f',tagline:'Ambiente dedicado = foco automático',desc:'Crie um ambiente físico que induz automaticamente o estado de foco.',when:'Configuração do local de estudos.',how:'Um local apenas para estudar. Cadeira específica. Mesa limpa. Luz adequada.',example:'Mesa com apenas material de estudo + copo de água + fones de ouvido.',tip:'Nunca faça outra coisa nesse espaço — só estude.',fav:false},
+  {id:36,title:'Regra dos 2 Minutos',cat:'Foco',icon:'⚡',diff:'f',tagline:'Se leva menos de 2 min, faça agora',desc:'Qualquer tarefa que leva menos de 2 minutos deve ser executada imediatamente.',when:'Gerenciamento de tarefas pequenas que causam distração.',how:'Ao surgir uma tarefa pequena: se < 2 min, execute agora. Se > 2 min, agende.',example:'Responder uma mensagem rápida antes de voltar ao foco.',tip:'Evita o acúmulo de pequenas pendências que fragmentam a atenção.',fav:false},
+  {id:37,title:'Bloqueio Digital Estratégico',cat:'Foco',icon:'📵',diff:'m',tagline:'Elimine distrações na fonte',desc:'Bloqueie ativamente aplicativos e sites durante as sessões de estudo.',when:'Sessões de estudo com dispositivos digitais.',how:'Use apps como Forest, Freedom ou Do Not Disturb. Celular em outro cômodo.',example:'Instale o Forest: cada sessão planta uma árvore — motiva a não sair do foco.',tip:'Coloque o celular fisicamente fora do alcance. Não apenas virado.',fav:false},
+  {id:38,title:'Técnica da Intenção de Implementação',cat:'Foco',icon:'📌',diff:'f',tagline:'"Se X acontecer, farei Y"',desc:'Pré-planeje respostas a distrações antes que elas aconteçam.',when:'Planejamento antes de sessões de estudo.',how:'Escreva: "Se [distração provável], então vou [ação específica]."',example:'"Se sentir vontade de checar o celular, vou beber água e voltar ao foco."',tip:'Quanto mais específico o plano, mais eficaz.',fav:false},
+  {id:39,title:'Estado Mental de Estudo',cat:'Foco',icon:'🧘',diff:'m',tagline:'Prepare a mente antes de estudar',desc:'Crie um ritual de entrada que sinaliza ao cérebro que é hora de focar.',when:'Início de cada sessão de estudo.',how:'Sequência de 5 min: 2 min respiração → revisar objetivo → silêncio → começar.',example:'Sempre começa: chá + 5 respirações + escreve o objetivo no caderno.',tip:'O ritual pode ser simples. O importante é a consistência.',fav:false},
+  {id:40,title:'Estudo por Objetivos Claros',cat:'Foco',icon:'🎯',diff:'f',tagline:'Saiba exatamente o que quer',desc:'Defina objetivos específicos e mensuráveis para cada sessão de estudo.',when:'Início de cada sessão.',how:'Escreva: "Hoje vou... [ação específica + material + quantidade + tempo]".',example:'"Hoje vou resolver 10 questões de Química Orgânica em 45 minutos."',tip:'Sem objetivo claro, a sessão vira uma vaga leitura sem fim.',fav:false},
+  {id:41,title:'Técnica de Entrada Rápida',cat:'Foco',icon:'🚀',diff:'f',tagline:'Comece em 30 segundos',desc:'Prepare seu material com antecedência para eliminar a fricção de começar.',when:'Antes de toda sessão de estudo.',how:'Na noite anterior: organize o material, abra o caderno, escreva o tópico.',example:'Material já aberto na mesa às 22h → às 7h só sento e começo.',tip:'Remover a fricção inicial é a chave para vencer a procrastinação.',fav:false},
+  {id:42,title:'Técnica dos Ciclos Curtos',cat:'Foco',icon:'🔄',diff:'f',tagline:'Ciclos de 15 min para iniciantes',desc:'Para quem tem dificuldade de foco, comece com ciclos muito curtos de 10-15 minutos.',when:'Iniciantes em técnicas de foco, dias difíceis.',how:'10-15 min de foco → 5 min de pausa → aumentar gradualmente ao longo das semanas.',example:'Semana 1: ciclos de 10 min. Semana 4: ciclos de 25 min.',tip:'Não pule etapas — o aumento gradual é o que cria o hábito.',fav:false},
+
+  // Organização (10)
+  {id:43,title:'Método Cornell',cat:'Organização',icon:'📓',diff:'m',tagline:'Anotações estruturadas em 3 partes',desc:'Divida a página em seções para notas, dicas-chave e resumo.',when:'Aulas, leituras, vídeos educativos.',how:'Divide a página: coluna direita (notas), coluna esquerda (dicas), rodapé (resumo).',example:'Após a aula, preencha as dicas com perguntas e o resumo em 5 frases.',tip:'Cubra as notas e tente responder as dicas — é active recall automático.',fav:false},
+  {id:44,title:'Sistema Zettelkasten',cat:'Organização',icon:'🗂️',diff:'d',tagline:'Rede de conhecimento interligado',desc:'Crie notas atômicas interligadas que formam uma rede de conhecimento pessoal.',when:'Aprendizagem de longo prazo, pesquisa, escrita acadêmica.',how:'Cada nota = uma ideia. Crie links entre notas relacionadas. Use números de referência.',example:'Nota sobre "Flow" → links para "Pomodoro", "Ambiente", "Motivação".',tip:'Obsidian ou Roam Research são ótimas ferramentas para isso.',fav:false},
+  {id:45,title:'Bullet Journal de Estudos',cat:'Organização',icon:'📔',diff:'m',tagline:'Organize vida e estudos em um lugar',desc:'Sistema de planejamento em caderno que combina agenda, listas e reflexões.',when:'Organização geral, planejamento de estudos.',how:'Future log (meses), monthly log (mês atual), daily log (dia a dia), coleções.',example:'Páginas de conteúdo a revisar, hábitos, metas mensais.',tip:'Não precisa ser perfeito esteticamente — funcionalidade é o foco.',fav:false},
+  {id:46,title:'Matriz de Eisenhower',cat:'Organização',icon:'⚖️',diff:'f',tagline:'Priorize pelo que importa',desc:'Categorize tarefas em 4 quadrantes: urgente/importante para decidir prioridade.',when:'Planejamento diário, quando há muitas tarefas.',how:'Urgente+Importante: faça agora. Importante: agende. Urgente: delegue. Resto: elimine.',example:'Revisão pré-prova amanhã = urgente+importante. Organizar a estante = nem urgente nem importante.',tip:'A maioria das pessoas confunde urgente com importante.',fav:false},
+  {id:47,title:'Pasta de Revisão Semanal',cat:'Organização',icon:'📁',diff:'f',tagline:'Tudo que revisar numa semana',desc:'Crie uma pasta física ou digital com todo o material que precisa revisar em 7 dias.',when:'Revisão semanal de conteúdos.',how:'Na segunda-feira, organize o que precisa revisar. Ao revisar, arquive em "revisado".',example:'Pasta semanal: flashcards, resumos, exercícios pendentes.',tip:'Revise a pasta nas sextas para entrada no fim de semana.',fav:false},
+  {id:48,title:'Calendário de Estudos',cat:'Organização',icon:'📆',diff:'f',tagline:'Coloque o estudo no calendário',desc:'Agende blocos de estudo como se fossem compromissos inamovíveis.',when:'Planejamento da semana de estudos.',how:'Bloqueie horários específicos para cada disciplina. Inclua revisões e pausas.',example:'Seg 19h-21h: Matemática. Ter 19h-20h: Química. Qui: Revisão geral.',tip:'Respeite o calendário como respeitaria um compromisso médico.',fav:false},
+  {id:49,title:'Lista de Micro-Tarefas',cat:'Organização',icon:'📋',diff:'f',tagline:'Quebre o impossível em pequenos',desc:'Divida cada grande tarefa de estudo em micro-ações de 5-15 minutos.',when:'Quando a tarefa parece enorme ou intimidadora.',how:'Escreva a tarefa grande. Quebre em 5-10 micro-ações específicas. Execute uma por vez.',example:'"Estudar Direito Constitucional" → "Ler página 1-10 do cap.1" → "Resumir art.5°".',tip:'A sensação de completar micro-tarefas é profundamente motivante.',fav:false},
+  {id:50,title:'Sistema GTD Simplificado',cat:'Organização',icon:'🔧',diff:'m',tagline:'Captura, decide, faz',desc:'Getting Things Done: capture tudo, decida a próxima ação, execute sistematicamente.',when:'Organização geral de vida e estudos.',how:'Capture tudo numa lista → processe → organize por contexto → execute.',example:'"Preciso estudar capítulo 5" → capturado → próxima ação: "ler páginas 80-95".',tip:'A mente não é para guardar tarefas — é para executá-las.',fav:false},
+  {id:51,title:'Revisão Semanal',cat:'Organização',icon:'🔍',diff:'m',tagline:'Revise a semana, planeje a próxima',desc:'Reserve 30-60 minutos semanais para revisar o que foi feito e planejar a semana.',when:'Todo final de semana.',how:'Revise: o que foi feito? O que ficou pendente? Refletir. Planejar próxima semana.',example:'Domingo 17h: 45 min de revisão semanal dos estudos.',tip:'Esse hábito sozinho transforma completamente a produtividade.',fav:false},
+  {id:52,title:'Kanban de Estudo',cat:'Organização',icon:'📊',diff:'f',tagline:'A fazer → fazendo → feito',desc:'Use um quadro Kanban para visualizar o fluxo das suas tarefas de estudo.',when:'Organização visual de muitas tarefas simultâneas.',how:'3 colunas: "A fazer", "Fazendo", "Feito". Mova os cartões conforme avança.',example:'Post-its no espelho ou app Trello para organizar disciplinas.',tip:'Ver o "Feito" crescendo é extremamente motivante.',fav:false},
+
+  // Planejamento (10)
+  {id:53,title:'Estudo por Objetivos',cat:'Planejamento',icon:'🏁',diff:'f',tagline:'Comece com o fim em mente',desc:'Defina o objetivo final de cada período de estudo antes de começar a planejar.',when:'Início de qualquer período de estudos.',how:'Defina: O que preciso saber ao final? Quais são os marcos intermediários?',example:'"Em 3 meses, passar na prova de Direito Tributário."',tip:'Objetivos específicos produzem planos mais eficazes.',fav:false},
+  {id:54,title:'Método MED (Mínimo Efetivo de Dose)',cat:'Planejamento',icon:'💊',diff:'m',tagline:'O mínimo que produz o máximo',desc:'Identifique a quantidade mínima de estudo que produz o máximo de resultado para cada objetivo.',when:'Quando o tempo é escasso.',how:'Identifique os 20% do conteúdo que geram 80% dos resultados. Priorize-os.',example:'Para concurso: foque nos temas que mais caem nas provas.',tip:'Baseado no princípio de Pareto (80/20).',fav:false},
+  {id:55,title:'Planejamento Reverso',cat:'Planejamento',icon:'⬅️',diff:'m',tagline:'Do objetivo até o hoje',desc:'Parta da data da prova e planeje de trás para frente até o dia atual.',when:'Preparação para provas, concursos, vestibulares.',how:'Data da prova → marcos mensais → semanas → dias → hoje.',example:'Prova em 90 dias → 30 dias por módulo → 1 capítulo/dia.',tip:'Revela imediatamente se o plano é viável ou não.',fav:false},
+  {id:56,title:'Blocos Temáticos Semanais',cat:'Planejamento',icon:'📦',diff:'f',tagline:'Uma matéria por bloco',desc:'Concentre o estudo semanal por matéria em vez de dividir tudo igualmente todo dia.',when:'Quando há muitas disciplinas para estudar.',how:'Seg/Ter: Matemática. Qua/Qui: Português. Sex: Revisão geral.',example:'Alternativa: manhã=Exatas, tarde=Humanas.',tip:'Blocos temáticos permitem maior profundidade que pular entre matérias.',fav:false},
+  {id:57,title:'Técnica da Priorização ABC',cat:'Planejamento',icon:'🔤',diff:'f',tagline:'A, B ou C para cada tarefa',desc:'Classifique cada tarefa de estudo em A (crítico), B (importante) ou C (opcional).',when:'Listas grandes de tarefas.',how:'A: deve ser feito hoje. B: importante, mas flexível. C: seria bom, mas não essencial.',example:'"Revisar fórmulas de Física" = A. "Organizar caderno" = C.',tip:'Nunca comece um C se há um A pendente.',fav:false},
+  {id:58,title:'Meta SMART de Estudos',cat:'Planejamento',icon:'🎯',diff:'m',tagline:'Metas específicas e mensuráveis',desc:'Defina metas de estudo usando o framework SMART: Específica, Mensurável, Alcançável, Relevante, Temporal.',when:'Definição de objetivos de estudo.',how:'Formule cada meta no formato SMART completo.',example:'"Estudar Quím. Orgânica" → "Resolver 50 questões de Quím. Orgânica até sexta-feira."',tip:'Metas vagas geram resultados vagos.',fav:false},
+  {id:59,title:'Planejamento por Blocos de 90 Min',cat:'Planejamento',icon:'⏰',diff:'m',tagline:'Alinhado ao ritmo do cérebro',desc:'Ciclos de 90 minutos (ultradian rhythm) são o ritmo natural do cérebro para foco e recuperação.',when:'Planejamento de sessões longas.',how:'Sessões de 90 min de foco intenso → 20 min de recuperação completa.',example:'8h-9h30: estudo profundo → 9h30-9h50: descanso real.',tip:'Após 4 horas de deep work no dia, a qualidade cai significativamente.',fav:false},
+  {id:60,title:'Revisão do Cronograma',cat:'Planejamento',icon:'🔄',diff:'f',tagline:'Ajuste o plano com frequência',desc:'Revise e adapte seu cronograma semanalmente conforme a realidade.',when:'Toda semana, preferencialmente no domingo.',how:'O que funcionou? O que atrasou? Como reajustar a semana seguinte?',example:'Se uma matéria levou o dobro do tempo, realocar no cronograma.',tip:'Um plano que nunca é revisto é um plano que nunca funciona.',fav:false},
+  {id:61,title:'Buffer de Revisão',cat:'Planejamento',icon:'🛡️',diff:'f',tagline:'Reserve tempo para imprevistos',desc:'Inclua sempre um buffer de 20-30% no planejamento para compensar imprevistos.',when:'Criação de cronogramas de estudo.',how:'Se planejar 10h de estudo/semana, programe 8h e deixe 2h como buffer.',example:'Semana com 7 slots de estudo: use 5 para conteúdo novo + 2 para revisão e buffer.',tip:'Planos sem buffer sempre falham — a vida é imprevisível.',fav:false},
+  {id:62,title:'Técnica do Snowball',cat:'Planejamento',icon:'☃️',diff:'m',tagline:'Das tarefas menores para as maiores',desc:'Comece pelas tarefas mais fáceis para criar momentum e avance para as difíceis.',when:'Dias difíceis, procrastinação severa.',how:'Liste as tarefas por dificuldade. Comece pela mais fácil. Use o momentum gerado.',example:'"Reler o resumo de ontem" → "fazer 5 questões" → "estudar tópico novo".',tip:'O momentum gerado pelas vitórias menores é real e poderoso.',fav:false},
+
+  // Aprendizagem Ativa (10)
+  {id:63,title:'Técnica Feynman',cat:'Aprendizagem Ativa',icon:'🧑‍🏫',diff:'m',tagline:'Ensine para entender de verdade',desc:'Explique o conceito como se fosse ensinar para uma criança de 12 anos.',when:'Qualquer conteúdo que precisa ser compreendido a fundo.',how:'1) Escreva o conceito. 2) Explique simples. 3) Identifique lacunas. 4) Simplifique mais.',example:'"Entropia" explicada sem jargão técnico, com analogias do cotidiano.',tip:'Se não consegue explicar simples, ainda não entendeu de verdade.',fav:false},
+  {id:64,title:'Estudo por Problemas',cat:'Aprendizagem Ativa',icon:'🔬',diff:'m',tagline:'Problemas antes da teoria',desc:'Tente resolver problemas antes de ler a teoria para criar motivação e contexto.',when:'Ciências exatas, programação, qualquer área com exercícios.',how:'Tente resolver sem ver a teoria → falhe → leia a teoria → resolva novamente.',example:'Tente calcular a velocidade antes de ler a fórmula.',tip:'A falha produtiva cria contexto que acelera o aprendizado.',fav:false},
+  {id:65,title:'Interleaving (Intercalação)',cat:'Aprendizagem Ativa',icon:'🔀',diff:'d',tagline:'Misture tópicos ao estudar',desc:'Alterne entre diferentes tópicos ou tipos de problemas durante a mesma sessão.',when:'Resolução de exercícios, revisão de múltiplos tópicos.',how:'Em vez de resolver 20 de Álgebra + 20 de Geometria, alterne entre eles.',example:'Q1 Álgebra → Q2 Geometria → Q3 Álgebra → Q4 Probabilidade → ...',tip:'Parece mais difícil no curto prazo, mas produz retenção muito superior.',fav:false},
+  {id:66,title:'Mapa Mental Ativo',cat:'Aprendizagem Ativa',icon:'🧠',diff:'f',tagline:'Organize visualmente o conhecimento',desc:'Crie mapas mentais a partir de memória, sem consultar o material.',when:'Síntese de tópicos, revisão, criação de resumos visuais.',how:'Tema central no meio → ramificações principais → sub-ramificações → detalhes.',example:'Após aula de Biologia: mapa do ciclo celular completo de memória.',tip:'Fazer o mapa sem consultar é mais valioso do que copiar do livro.',fav:false},
+  {id:67,title:'Técnica de Ensino (Peer Teaching)',cat:'Aprendizagem Ativa',icon:'🎓',diff:'m',tagline:'Ensine alguém de verdade',desc:'Ensine o conteúdo para outra pessoa — amigo, familiar, ou em grupo.',when:'Revisão, aprofundamento de conhecimento.',how:'Explique o conteúdo para alguém. Responda perguntas. Admita lacunas.',example:'"Deixa eu te explicar como funciona a lei de Ohm..."',tip:'Perguntas inesperadas revelam lacunas que você não sabia que tinha.',fav:false},
+  {id:68,title:'Estudar com Perguntas Abertas',cat:'Aprendizagem Ativa',icon:'🌐',diff:'m',tagline:'Questões que estimulam o pensamento',desc:'Transforme o estudo em um processo de resposta a perguntas abertas e exploratórias.',when:'Ciências humanas, filosofia, interpretação de texto.',how:'Para cada conceito: "Por que isso importa? Como se relaciona com X? Quais as implicações?"',example:'"Por que a Revolução Francesa foi diferente das outras revoluções anteriores?"',tip:'Perguntas abertas promovem pensamento crítico superior.',fav:false},
+  {id:69,title:'Técnica da Aplicação Real',cat:'Aprendizagem Ativa',icon:'🌍',diff:'m',tagline:'Use o conhecimento no mundo real',desc:'Após aprender, identifique aplicações práticas reais do conteúdo no seu dia a dia.',when:'Qualquer aprendizado que parece abstrato.',how:'Após aprender: "Onde eu vejo isso na vida real? Como aplicaria isso amanhã?"',example:'"Aprendi sobre juros compostos → aplico no meu cartão de crédito."',tip:'Conexão com realidade aumenta a retenção e motivação.',fav:false},
+  {id:70,title:'Método da Demonstração',cat:'Aprendizagem Ativa',icon:'🎬',diff:'m',tagline:'Mostre, não apenas fale',desc:'Demonstre o conteúdo em ação em vez de apenas descrevê-lo.',when:'Ciências, matemática, procedimentos técnicos.',how:'Resolva o problema em voz alta explicando cada passo detalhadamente.',example:'"Vou resolver essa equação em voz alta explicando meu raciocínio..."',tip:'Combine com gravação de vídeo para revisão futura.',fav:false},
+  {id:71,title:'Recuperação Elaborada',cat:'Aprendizagem Ativa',icon:'🔗',diff:'m',tagline:'Conecte novo ao já conhecido',desc:'Ao recuperar informações, elabore conectando com o que você já sabe.',when:'Revisão, estudo de novos conteúdos.',how:'Ao lembrar X, pergunte: "Como X se relaciona com Y que já conheço?"',example:'"Carga elétrica" → relacionar com "água fluindo em tubos" (analogia)',tip:'Quanto mais conexões, mais robusto o conhecimento.',fav:false},
+  {id:72,title:'Simulação de Prova',cat:'Aprendizagem Ativa',icon:'📋',diff:'m',tagline:'Simule antes para performar no dia',desc:'Realize sessões de estudo simulando as exatas condições de uma prova real.',when:'Preparação para provas e concursos.',how:'Mesma duração, sem materiais, condições ambientais similares, cronômetro.',example:'Sábado 9h: 3h de simulado com questões da prova anterior.',tip:'O primeiro simulado sempre decepciona — é exatamente por isso que é necessário.',fav:false},
+
+  // Fixação (10)
+  {id:73,title:'Repetição em Voz Alta',cat:'Fixação',icon:'🗣️',diff:'f',tagline:'Diga o que quer lembrar',desc:'Leia ou recite conteúdo em voz alta para ativar múltiplos canais de memória.',when:'Memorização de fórmulas, definições, idiomas.',how:'Leia em voz alta → cubra → recite de memória → verifique.',example:'Ler fórmulas de Física em voz alta durante a aula e depois recitar.',tip:'Combinar visual + auditivo + cinestésico (escrever) é a combinação mais forte.',fav:false},
+  {id:74,title:'Escrita à Mão',cat:'Fixação',icon:'✍️',diff:'f',tagline:'A mão que escreve não esquece',desc:'Escrever à mão ativa regiões do cérebro que a digitação não acessa.',when:'Anotações de aula, resumos, revisões.',how:'Prefira caneta e papel ao teclado. Escreva resumos à mão após estudar.',example:'Resumo de Biologia escrito à mão após aula = muito mais retido.',tip:'A lentidão da escrita manual já é uma vantagem — força síntese.',fav:false},
+  {id:75,title:'Ensino por Analogias',cat:'Fixação',icon:'🌉',diff:'m',tagline:'Compare o novo com o familiar',desc:'Explique novos conceitos usando analogias com situações familiares.',when:'Conceitos abstratos, temas complexos.',how:'"X é como Y, porque ambos..." Crie a analogia, identifique onde ela funciona e onde falha.',example:'"Sistema imune é como um exército com memória de batalhas passadas."',tip:'Analogias mal calibradas podem criar mal-entendidos — afine-as com cuidado.',fav:false},
+  {id:76,title:'Canto e Ritmo',cat:'Fixação',icon:'🎶',diff:'f',tagline:'Musicalize o conteúdo',desc:'Transforme conteúdo em músicas, raps ou ritmos para memorização.',when:'Listas, fórmulas, regras gramaticais.',how:'Crie uma batida simples ou use uma melodia conhecida. Encaixe o conteúdo.',example:'Tabela periódica cantada, regras de acentuação em rap.',tip:'A música é uma das formas mais antigas e eficazes de memorização humana.',fav:false},
+  {id:77,title:'Técnica do Ator',cat:'Fixação',icon:'🎭',diff:'m',tagline:'Incorpore o personagem/conceito',desc:'Encarne o conceito estudado para entendê-lo de dentro para fora.',when:'História, filosofia, literatura, ciências.',how:'Imagine-se como o personagem histórico ou como o próprio conceito.',example:'"Sou o Napoleão Bonaparte. Por que tomei essa decisão estratégica?"',tip:'Perspectiva interna cria empatia cognitiva poderosa.',fav:false},
+  {id:78,title:'Desenho e Esquemas',cat:'Fixação',icon:'🖊️',diff:'f',tagline:'Desenhe para entender',desc:'Crie representações visuais dos conceitos estudados.',when:'Ciências, processos, fluxos, hierarquias.',how:'Transforme texto em diagramas, fluxogramas, ilustrações.',example:'Ciclo da água desenhado → muito mais retido que o texto.',tip:'Não precisa ser arte — o processo mental é o que importa.',fav:false},
+  {id:79,title:'Repetição por Variação',cat:'Fixação',icon:'🔁',diff:'m',tagline:'Repita de formas diferentes',desc:'Revise o mesmo conteúdo usando métodos diferentes a cada revisão.',when:'Revisões múltiplas de conteúdo importante.',how:'1ª revisão: resumo escrito. 2ª: mapa mental. 3ª: explicar em voz alta. 4ª: teste.',example:'Mesmo tópico: semana 1 = resumo, semana 2 = mapa, semana 3 = teste.',tip:'Variar a forma de revisão previne memorização superficial.',fav:false},
+  {id:80,title:'Técnica do Contexto Emocional',cat:'Fixação',icon:'❤️',diff:'m',tagline:'Conecte emoção ao conteúdo',desc:'Crie conexão emocional com o conteúdo estudado para facilitar a memória.',when:'Qualquer conteúdo importante.',how:'Conecte o conteúdo a uma história pessoal, emoção ou experiência marcante.',example:'A data da Batalha de Waterloo = ano em que meu avô nasceu.',tip:'Memórias com componente emocional são muito mais duráveis.',fav:false},
+  {id:81,title:'Técnica do Questionamento Profundo',cat:'Fixação',icon:'🌊',diff:'d',tagline:'Cave fundo no conteúdo',desc:'Faça sequências de perguntas cada vez mais profundas sobre um conceito.',when:'Quando a compreensão superficial não é suficiente.',how:'Pergunte "por quê?" 5 vezes seguidas sobre o mesmo conceito.',example:'"Por que estudar?" → "Para passar" → "Por que passar?" → ...',tip:'A técnica dos 5 Porquês revela suposições escondidas.',fav:false},
+  {id:82,title:'Recall Instantâneo',cat:'Fixação',icon:'⚡',diff:'f',tagline:'Teste imediatamente após aprender',desc:'Teste sua memória imediatamente após qualquer leitura, aula ou vídeo.',when:'Após toda sessão de aprendizagem.',how:'Imediatamente após: feche tudo e escreva os 5 pontos mais importantes.',example:'Após assistir a aula: 5 minutos escrevendo sem consulta.',tip:'O recall imediato dobra a retenção de curto prazo.',fav:false},
+
+  // Provas (8)
+  {id:83,title:'Análise de Provas Anteriores',cat:'Provas',icon:'📰',diff:'m',tagline:'O passado prevê o futuro',desc:'Resolva provas anteriores para identificar padrões e pontos mais cobrados.',when:'Preparação para concursos, vestibulares, provas recorrentes.',how:'Pegue as últimas 5 provas. Identifique tópicos mais cobrados. Priorize-os.',example:'"Nos últimos 5 concursos, Direito Constitucional representou 30% das questões."',tip:'Invista tempo proporcional à incidência de cada tema.',fav:false},
+  {id:84,title:'Simulados Cronometrados',cat:'Provas',icon:'⏱️',diff:'m',tagline:'Treine sob pressão real',desc:'Realize simulados com o mesmo tempo da prova real, sem pausas.',when:'Preparação para provas com tempo limitado.',how:'Configure um timer. Responda sem pausas. Analise erros e tempo por questão.',example:'Simulado de 4h de manhã, mesma duração da prova real.',tip:'O desempenho nos primeiros simulados é decepcionante — isso é normal.',fav:false},
+  {id:85,title:'Técnica do Desembaralhamento',cat:'Provas',icon:'🔓',diff:'f',tagline:'Separe o que você sabe do que não sabe',desc:'Antes de resolver questões, categorize-as: sei, talvez, não sei.',when:'Provas com muitas questões e tempo limitado.',how:'Primeira passagem: marque rapidamente com ✓/~/✗. Resolva ✓ primeiro, depois ~/✗.',example:'60 questões: resolva as ✓ (40) → as ~ (15) → as ✗ (5).',tip:'Garante que você não perde pontos por não chegar nas questões que sabe.',fav:false},
+  {id:86,title:'Revisão da Véspera',cat:'Provas',icon:'🌙',diff:'f',tagline:'O que fazer na noite anterior',desc:'Protocolo de revisão leve e estratégico para a noite antes da prova.',when:'Véspera de qualquer prova.',how:'Revise apenas pontos críticos. Durma cedo. Não estude matéria nova. Organize o material.',example:'22h: 30 min revisando resumos de uma página → 23h: dormir.',tip:'Tentar aprender coisa nova na véspera é contraproducente.',fav:false},
+  {id:87,title:'Técnica da Eliminação',cat:'Provas',icon:'❎',diff:'f',tagline:'Elimine alternativas erradas',desc:'Em questões de múltipla escolha, elimine as opções claramente erradas primeiro.',when:'Provas de múltipla escolha.',how:'Leia todas as opções → elimine 2-3 claramente erradas → escolha entre as restantes.',example:'"Não conheço a resposta, mas sei que A e C estão erradas. Então é B ou D."',tip:'Com 4 opções, eliminar 2 erradas já dá 50% de chance.',fav:false},
+  {id:88,title:'Gestão de Tempo em Provas',cat:'Provas',icon:'⌚',diff:'m',tagline:'Distribua o tempo estrategicamente',desc:'Planeje a distribuição do tempo por seção antes de iniciar a prova.',when:'Início de qualquer prova com tempo limitado.',how:'Calcule o tempo por questão. Reserve 15-20% para revisão final.',example:'"60 questões em 3h = 3 min/questão + 30 min de revisão."',tip:'Treine durante os simulados para que se torne automático.',fav:false},
+  {id:89,title:'Revisão Pós-Prova',cat:'Provas',icon:'📊',diff:'f',tagline:'Aprenda com cada prova realizada',desc:'Após cada prova, analise sistematicamente os erros para aprender com eles.',when:'Após qualquer prova ou simulado.',how:'Identifique: quais temas erraram mais? Por quê? Como corrigir no estudo futuro?',example:'Prova de Química: 8 erros → 6 em cinética → rever cinética profundamente.',tip:'Quem não analisa erros está condenado a repeti-los.',fav:false},
+  {id:90,title:'Prática Distribuída',cat:'Provas',icon:'📈',diff:'m',tagline:'Distribua em vez de concentrar',desc:'Distribuir o estudo ao longo do tempo é vastamente superior a concentrá-lo antes da prova.',when:'Planejamento de preparação para provas.',how:'Divida o conteúdo em blocos semanais. Revise cada bloco periodicamente.',example:'"3 meses antes: 2 tópicos/semana. 1 mês antes: revisão geral. Véspera: resumo."',tip:'Maratonas de última hora têm eficácia muito inferior ao estudo distribuído.',fav:false},
+
+  // Procrastinação (8)
+  {id:91,title:'Técnica dos 5 Minutos',cat:'Procrastinação',icon:'⏱️',diff:'f',tagline:'Comprometa-se com apenas 5 min',desc:'Comprometa-se a estudar por apenas 5 minutos para superar a resistência inicial.',when:'Quando você está procrastinando ou sem motivação.',how:'Diga: "Vou estudar apenas 5 minutos." Comece. Geralmente continua naturalmente.',example:'"Não tenho energia para estudar" → "Ok, só 5 min de Química."',tip:'O início é sempre a parte mais difícil. Após 5 min, o momentum aparece.',fav:false},
+  {id:92,title:'Inimigo da Procrastinação',cat:'Procrastinação',icon:'⚔️',diff:'m',tagline:'Identifique e elimine os gatilhos',desc:'Mapeie exatamente o que desencadeia sua procrastinação e crie estratégias para cada gatilho.',when:'Quando a procrastinação é recorrente e específica.',how:'Registre quando procrastina: situação, emoção, pensamento. Crie respostas planejadas.',example:'"Quando estou ansioso antes de estudar Matemática, vou primeiro fazer 5 respirações."',tip:'O diário de procrastinação revela padrões surpreendentes.',fav:false},
+  {id:93,title:'Método da Compressão',cat:'Procrastinação',icon:'💨',diff:'f',tagline:'Menos tempo = mais foco',desc:'Comprima o tempo disponível propositalmente para aumentar a urgência e o foco.',when:'Quando as sessões de estudo se arrastam sem produtividade.',how:'Dê a si mesmo metade do tempo que normalmente usaria para uma tarefa.',example:'"Normalmente faço isso em 2h. Vou tentar em 50 min."',tip:'A pressão controlada ativa foco que tempo ilimitado nunca produz.',fav:false},
+  {id:94,title:'Compromisso Público',cat:'Procrastinação',icon:'📢',diff:'m',tagline:'Anuncie para comprometer-se',desc:'Compartilhe seus compromissos de estudo publicamente para criar responsabilidade social.',when:'Quando motivação interna não é suficiente.',how:'Anuncie no grupo da turma, para um amigo, ou em redes sociais o que vai estudar.',example:'"Vou estudar 2h de Direito hoje às 19h — me cobrem amanhã!"',tip:'A pressão social é um dos motivadores mais poderosos.',fav:false},
+  {id:95,title:'Técnica da Autodisciplina Progressiva',cat:'Procrastinação',icon:'📈',diff:'m',tagline:'Aumente gradualmente o esforço',desc:'Comece com hábitos muito pequenos e aumente gradualmente para construir autodisciplina.',when:'Quando tenta estabelecer rotina de estudos do zero.',how:'Semana 1: 10 min/dia. Semana 3: 20 min. Semana 6: 40 min. ...',example:'Aumentar 10 min a cada 2 semanas até atingir a meta.',tip:'Ir devagar garante que o hábito dure. Ir rápido garante que abandone.',fav:false},
+  {id:96,title:'Eliminação de Escolhas',cat:'Procrastinação',icon:'🎯',diff:'f',tagline:'Menos opções = menos procrastinação',desc:'Reduza as escolhas disponíveis no momento de estudar para evitar a paralisia decisória.',when:'Quando não sabe o que estudar e acaba não estudando nada.',how:'Pré-decida o que vai estudar. Deixe o material já aberto. Elimine alternativas.',example:'"Amanhã vou estudar o capítulo 4 de Química — caderno já aberto, questões marcadas."',tip:'Toda escolha que exige força de vontade é uma chance de procrastinar.',fav:false},
+  {id:97,title:'Recompensas Imediatas',cat:'Procrastinação',icon:'🎁',diff:'f',tagline:'Celebre as vitórias pequenas',desc:'Crie um sistema de recompensas imediatas para cada sessão de estudo completada.',when:'Quando o estudo parece árido e desmotivante.',how:'Defina uma recompensa específica para cada sessão. Conceda apenas após completar.',example:'"Após 2 horas de estudo: 1 episódio da minha série favorita."',tip:'Recompensas inconsistentes não funcionam. Seja rigoroso consigo mesmo.',fav:false},
+  {id:98,title:'Trabalho Conectado ao Propósito',cat:'Procrastinação',icon:'🌟',diff:'m',tagline:'Conecte o estudo ao seu por quê',desc:'Reconecte-se diariamente ao motivo maior pelo qual está estudando.',when:'Quando a motivação está baixa e a procrastinação está alta.',how:'Antes de estudar, escreva 3 razões específicas pelas quais seu objetivo importa.',example:'"Estou estudando Direito porque quero ter estabilidade financeira para minha família."',tip:'Propósito específico é muito mais motivante do que propósito vago.',fav:false},
+  // Extras to reach 100+
+  {id:99,title:'Leitura Diagonal',cat:'Leitura',icon:'↗️',diff:'f',tagline:'Encontre informações rapidamente',desc:'Técnica de varredura visual para localizar informações específicas sem ler tudo.',when:'Pesquisa, localizar trechos específicos, revisão.',how:'Mova os olhos em Z ou em diagonal pela página procurando palavras-chave.',example:'Procurando a data da Revolução Francesa: varra a página procurando "17".',tip:'Combine com sublinhado pré-existente para maior eficiência.',fav:false},
+  {id:100,title:'Estudo Multissensorial',cat:'Fixação',icon:'🌈',diff:'m',tagline:'Use todos os sentidos',desc:'Combine visual, auditivo e cinestésico no mesmo processo de aprendizagem.',when:'Qualquer conteúdo que precisa ser memorizado.',how:'Veja → diga em voz alta → escreva → crie associação → ensine.',example:'Fórmula: veja, diga, escreva, crie analogia, explique para alguém.',tip:'Cada sentido adicional multiplica as rotas de acesso à memória.',fav:false}
+];
+
+// ══════════════════════════════════════════════════
+// MORE JOURNEYS
+// ══════════════════════════════════════════════════
+const JOURNEYS=[
+  {id:'main',title:'Método de Estudo Completo',emoji:'📘',grad:'linear-gradient(135deg,#1e3a8a,#1d4ed8)',status:'active',lessons:10,done:0},
+  {id:'memo',title:'Técnicas de Memorização',emoji:'🧠',grad:'linear-gradient(135deg,#3b0764,#7c3aed)',status:'active',lessons:8,done:0},
+  {id:'focus',title:'Foco e Produtividade',emoji:'🎯',grad:'linear-gradient(135deg,#14532d,#16a34a)',status:'locked',lessons:6,done:0},
+  {id:'procr',title:'Como Parar de Procrastinar',emoji:'⏰',grad:'linear-gradient(135deg,#7f1d1d,#dc2626)',status:'locked',lessons:7,done:0},
+  {id:'smart',title:'Aprender Sem Esquecer',emoji:'💡',grad:'linear-gradient(135deg,#1e3a8a,#2563eb)',status:'locked',lessons:9,done:0},
+  {id:'rev',title:'Revisão Inteligente',emoji:'🔄',grad:'linear-gradient(135deg,#134e4a,#0f766e)',status:'soon',lessons:10,done:0},
+  {id:'conc',title:'Jornada do Concurseiro',emoji:'🏛️',grad:'linear-gradient(135deg,#4a1942,#a21caf)',status:'soon',lessons:12,done:0},
+  {id:'vest',title:'Preparatório para Vestibular',emoji:'🎓',grad:'linear-gradient(135deg,#1c1917,#57534e)',status:'soon',lessons:15,done:0}
+];
+
+// ══════════════════════════════════════════════════
+// COMING SOON
+// ══════════════════════════════════════════════════
+const COMINGSOON=[
+  {emoji:'🔁',title:'Novos vídeos sobre revisão',sub:'Em desenvolvimento',label:'Em breve'},
+  {emoji:'🧘',title:'Jornada avançada de foco',sub:'Lançamento futuro',label:'Novidade chegando'},
+  {emoji:'🗂️',title:'Técnicas extras de memorização',sub:'Conteúdo exclusivo',label:'Em breve'},
+  {emoji:'📅',title:'Rotina prática para estudantes',sub:'Série completa',label:'Atualização futura'},
+  {emoji:'📝',title:'Série especial para provas',sub:'Alta demanda',label:'Em breve'},
+  {emoji:'🏆',title:'Certificados de conclusão',sub:'Validação de progresso',label:'Novidade chegando'},
+  {emoji:'👥',title:'Comunidade de estudantes',sub:'Aprenda junto',label:'Em breve'}
+];
+
+// ══════════════════════════════════════════════════
+// ALL APP MODULES (for module grid)
+// ══════════════════════════════════════════════════
+const MODULES=[
+  {id:'jornadas',icon:'🗺️',title:'Jornadas',sub:'8 trilhas',status:'active'},
+  {id:'metodos',icon:'🧪',title:'Métodos',sub:'100 técnicas',status:'active'},
+  {id:'revisao',icon:'🔄',title:'Revisão',sub:'Ferramentas',status:'maintenance'},
+  {id:'memoriz',icon:'🧠',title:'Memorização',sub:'Treinos',status:'maintenance'},
+  {id:'foco',icon:'🎯',title:'Foco',sub:'Timer e técnicas',status:'maintenance'},
+  {id:'procr',icon:'⏰',title:'Procrastinação',sub:'Supere agora',status:'maintenance'},
+  {id:'planej',icon:'📅',title:'Planejamento',sub:'Organize sua rotina',status:'maintenance'},
+  {id:'metas',icon:'🏁',title:'Metas',sub:'Defina e alcance',status:'maintenance'},
+  {id:'simul',icon:'📋',title:'Simulados',sub:'Pratique com questões',status:'maintenance'},
+  {id:'desempen',icon:'📊',title:'Desempenho',sub:'Análise detalhada',status:'maintenance'},
+  {id:'favoritos',icon:'⭐',title:'Favoritos',sub:'Salvos por você',status:'active'},
+  {id:'rotina',icon:'🌅',title:'Rotina',sub:'Crie seus hábitos',status:'maintenance'},
+  {id:'comunidade',icon:'👥',title:'Comunidade',sub:'Aprenda junto',status:'maintenance'},
+  {id:'dicas',icon:'💡',title:'Dicas Rápidas',sub:'Insights do dia',status:'maintenance'},
+  {id:'suporte',icon:'🆘',title:'Suporte',sub:'Fale conosco',status:'maintenance'},
+  {id:'config',icon:'⚙️',title:'Config',sub:'Personalize',status:'active'}
+];
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+function loadSt(){try{const s=localStorage.getItem('sp4');if(s)return JSON.parse(s);}catch(e){}return null;}
+function saveSt(){try{localStorage.setItem('sp4',JSON.stringify(st));}catch(e){}}
+
+const def=()=>{
+  const now=Date.now();
+  return{
+    loggedIn:false,user:null,
+    tab:'home',subTab:'',
+    unlockTimes:LESSONS.map((_,i)=>now+i*12*60*60*1000),
+    completed:[],notes:{},streakDays:1,startTime:now,
+    darkMode:true,reminderOn:false,studyGoal:'geral',
+    activeLesson:null,
+    showCelebrate:false,celebrateMsg:'',
+    loginEmail:'',loginPass:'',loginError:'',
+    favMethods:[], recentMethods:[],
+    methodsSearch:'',methodsCat:'Todos',
+    activeMethod:null,
+    fastAccessShown:false,rapidCount:0,lastOpenTime:0
+  };
+};
+let st=loadSt()||def();
+st.loggedIn=false;st.loginError='';
+
+// ══════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════
+function isUnlocked(i){return Date.now()>=st.unlockTimes[i];}
+function isDone(id){return st.completed.includes(id);}
+function pct(){return Math.round(st.completed.length/LESSONS.length*100);}
+function unlockedCnt(){return LESSONS.filter((_,i)=>isUnlocked(i)).length;}
+function noteCnt(){return Object.values(st.notes).filter(n=>n&&n.trim()).length;}
+function nextLkIdx(){for(let i=0;i<LESSONS.length;i++)if(!isUnlocked(i))return i;return null;}
+function firstAvail(){for(let i=0;i<LESSONS.length;i++)if(isUnlocked(i)&&!isDone(LESSONS[i].id))return i;return null;}
+function msCD(ms){if(ms<=0)return '00h 00m';const h=Math.floor(ms/3600000);const m=Math.floor((ms%3600000)/60000);return`${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m`;}
+function todayMot(){const d=new Date();return MOTS[(d.getDate()+d.getMonth())%MOTS.length];}
+function uInfo(){return st.user||{name:'Estudante',emoji:'😊',streak:1,plan:'Gratuito'};}
+function embedUrl(id){return`https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&color=white&playsinline=1&origin=${encodeURIComponent(location.origin||'')}`;}
+function ytThumbUrl(id){return`https://img.youtube.com/vi/${id}/hqdefault.jpg`;}
+function ytDirectUrl(id){return`https://www.youtube.com/watch?v=${id}`;}
+function filteredMethods(){
+  let m=METHODS;
+  if(st.methodsCat&&st.methodsCat!=='Todos')m=m.filter(x=>x.cat===st.methodsCat);
+  if(st.methodsSearch&&st.methodsSearch.trim()){
+    const q=st.methodsSearch.toLowerCase();
+    m=m.filter(x=>x.title.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q)||x.tagline.toLowerCase().includes(q));
+  }
+  return m;
+}
+function diffLabel(d){return d==='f'?'Fácil':d==='m'?'Médio':d==='d'?'Difícil':'Expert';}
+function diffColor(d){return d==='f'?'var(--g3)':d==='m'?'var(--a3)':d==='d'?'var(--r3)':'var(--v3)';}
+
+// ══════════════════════════════════════════════════
+// RENDER ENGINE
+// ══════════════════════════════════════════════════
+function setState(patch,nosave){Object.assign(st,patch);if(!nosave)saveSt();render();}
+
+let toastT;
+function toast(msg,icon='✨'){
+  document.getElementById('tm').textContent=msg;
+  document.getElementById('ti').textContent=icon;
+  const el=document.getElementById('toast');
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+function render(){
+  const app=document.getElementById('app');
+  app.innerHTML='';
+  document.documentElement.toggleAttribute('data-light',!st.darkMode);
+
+  if(!st.loggedIn){app.appendChild(renderLogin());return;}
+  if(st.activeLesson){app.appendChild(renderLesson(st.activeLesson));return;}
+  if(st.activeMethod!==null){app.appendChild(renderMethodDetail(st.activeMethod));return;}
+
+  app.appendChild(renderShell());
+  if(st.showCelebrate){
+    const cw=document.createElement('div');
+    cw.className='celwrap';
+    cw.onclick=()=>setState({showCelebrate:false});
+    cw.innerHTML=`<div class="celbox"><div style="font-size:52px;margin-bottom:11px;animation:flt 2s ease-in-out infinite">🎉</div><h3 style="font-family:var(--ff);font-weight:900;font-size:19px;margin-bottom:7px">Lição concluída!</h3><p style="font-size:13px;color:var(--tx2);margin-bottom:13px">${st.celebrateMsg}</p><p style="font-size:11px;color:var(--tx3)">Toque para continuar</p></div>`;
+    app.appendChild(cw);
+  }
+}
+
+// ══════════════════════════════════════════════════
+// LOGIN
+// ══════════════════════════════════════════════════
+function renderLogin(){
+  const el=document.createElement('div');
+  el.style.cssText='height:100%;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;position:relative';
+  el.innerHTML=`
+  <div class="lbg">
+    <div class="lring" style="width:420px;height:420px;border-color:#3b82f6;top:-120px;right:-120px;animation-duration:24s"></div>
+    <div class="lring" style="width:300px;height:300px;border-color:#14b8a6;bottom:-70px;left:-90px;animation-duration:18s;animation-direction:reverse"></div>
+    <div class="lring" style="width:220px;height:220px;border-color:#8b5cf6;top:38%;left:-80px;animation-duration:15s"></div>
+    <div style="position:absolute;width:320px;height:320px;border-radius:50%;background:var(--b2);filter:blur(100px);opacity:.11;top:-100px;left:-70px"></div>
+    <div style="position:absolute;width:260px;height:260px;border-radius:50%;background:var(--t1);filter:blur(90px);opacity:.09;bottom:70px;right:-90px"></div>
+  </div>
+  <div style="position:relative;z-index:1;padding:max(50px,var(--st)) 22px max(30px,var(--sb));min-height:100%;display:flex;flex-direction:column;justify-content:center">
+    <div style="text-align:center;margin-bottom:30px;animation:fsu .5s ease both">
+      <div style="font-size:50px;margin-bottom:9px;animation:flt 3s ease-in-out infinite">📘</div>
+      <h1 style="font-family:var(--ff);font-weight:900;font-size:27px;background:linear-gradient(135deg,var(--b4),var(--t3));-webkit-background-clip:text;-webkit-text-fill-color:transparent">EstudoApp</h1>
+      <p style="font-size:12px;color:var(--tx3);margin-top:4px">Aprenda com consistência. Evolua com ritmo.</p>
+    </div>
+    <div class="card card-g" style="margin-bottom:18px;animation:fsu .5s ease both .07s">
+      <p style="font-family:var(--ff);font-weight:800;font-size:16px;margin-bottom:16px">Entrar na plataforma</p>
+      <div style="margin-bottom:12px">
+        <label style="font-size:11px;font-weight:900;color:var(--tx3);display:block;margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase">E-MAIL</label>
+        <input id="le" class="inp" type="email" placeholder="seu@email.com" value="${st.loginEmail}" oninput="st.loginEmail=this.value;st.loginError='';document.getElementById('lerr').style.display='none'"/>
+      </div>
+      <div style="margin-bottom:15px">
+        <label style="font-size:11px;font-weight:900;color:var(--tx3);display:block;margin-bottom:5px;letter-spacing:.06em;text-transform:uppercase">SENHA</label>
+        <input id="lp" class="inp" type="password" placeholder="••••••" value="${st.loginPass}" oninput="st.loginPass=this.value;st.loginError='';document.getElementById('lerr').style.display='none'" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <div id="lerr" style="display:${st.loginError?'block':'none'};color:#f87171;font-size:12px;margin-bottom:10px;font-weight:700">${st.loginError||''}</div>
+      <button class="btn bp bfull" style="font-size:14px;padding:13px" onclick="doLogin()">Entrar →</button>
+    </div>
+    <div style="animation:fsu .5s ease both .14s">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px">
+        <div style="flex:1;height:1px;background:var(--bdr)"></div>
+        <p style="font-size:10px;font-weight:900;color:var(--tx3);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap">Acessos disponíveis para teste</p>
+        <div style="flex:1;height:1px;background:var(--bdr)"></div>
+      </div>
+      ${DEMOS.map((u,i)=>`
+      <div class="dcrd" style="margin-bottom:7px;animation:fsu .45s ease both ${.2+i*.07}s" onclick="fillDemo(${i})">
+        <div style="display:flex;align-items:center;gap:9px">
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--b2),var(--t1));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${u.emoji}</div>
+          <div>
+            <p style="font-family:var(--ff);font-weight:800;font-size:12px">${u.name}</p>
+            <p style="font-size:10px;color:var(--tx3)">${u.login}</p>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <span class="bdg bnt" style="font-size:8px">${u.plan}</span>
+          <p style="font-size:10px;color:var(--tx3);margin-top:2px">Senha: ${u.senha}</p>
+        </div>
+      </div>`).join('')}
+      <p style="text-align:center;font-size:10px;color:var(--tx4);margin-top:9px">Toque para preencher automaticamente</p>
+    </div>
+  </div>`;
+  return el;
+}
+function fillDemo(i){const u=DEMOS[i];st.loginEmail=u.login;st.loginPass=u.senha;document.getElementById('le').value=u.login;document.getElementById('lp').value=u.senha;document.getElementById('lerr').style.display='none';toast(`"${u.name}" preenchido. Clique em Entrar.`,u.emoji);}
+function doLogin(){
+  const email=document.getElementById('le')?.value||st.loginEmail;
+  const pass=document.getElementById('lp')?.value||st.loginPass;
+  const u=DEMOS.find(u=>u.login===email.trim()&&u.senha===pass);
+  if(u){
+    const now=Date.now();
+    const ut=st.unlockTimes&&st.unlockTimes.length===LESSONS.length?st.unlockTimes:LESSONS.map((_,i)=>now+i*12*60*60*1000);
+    setState({loggedIn:true,user:{...u},loginError:'',unlockTimes:ut,tab:'home'});
+    toast(`Bem-vindo, ${u.name}! 🎉`,u.emoji);
+  } else {
+    setState({loginError:'E-mail ou senha incorretos. Use os acessos de teste abaixo.'});
+  }
+}
+
+// ══════════════════════════════════════════════════
+// APP SHELL
+// ══════════════════════════════════════════════════
+function renderShell(){
+  const el=document.createElement('div');
+  el.style.cssText='display:flex;flex-direction:column;height:100%;position:relative;z-index:1';
+
+  const bar=document.createElement('div');
+  bar.style.cssText=`display:flex;align-items:center;justify-content:space-between;padding:max(12px,var(--st)) 16px 8px;flex-shrink:0`;
+  bar.innerHTML=`
+    <div style="font-family:var(--ff);font-weight:900;font-size:18px;background:linear-gradient(135deg,var(--b4),var(--t3));-webkit-background-clip:text;-webkit-text-fill-color:transparent">EstudoApp</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="strk">🔥 ${uInfo().streak} dias</div>
+      <div onclick="setState({tab:'perfil'})" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--b2),var(--t1));display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px">${uInfo().emoji}</div>
+    </div>`;
+
+  const scr=document.createElement('div');
+  scr.className='scr';
+  let content;
+  if(st.tab==='home') content=buildHome();
+  else if(st.tab==='metodos') content=buildMetodos();
+  else if(st.tab==='jornadas') content=buildJornadas();
+  else if(st.tab==='progresso') content=buildProgress();
+  else if(st.tab==='anotacoes') content=buildNotas();
+  else if(st.tab==='perfil') content=buildPerfil();
+  else content=buildHome();
+  scr.appendChild(content);
+
+  el.appendChild(bar);
+  el.appendChild(scr);
+  el.appendChild(buildNav());
+  return el;
+}
+
+// ══════════════════════════════════════════════════
+// HOME TAB
+// ══════════════════════════════════════════════════
+function buildHome(){
+  const el=document.createElement('div');
+  el.style.padding='0 14px 14px';
+  const mot=todayMot();
+  const avIdx=firstAvail();
+  const nli=nextLkIdx();
+  const nms=nli!==null?Math.max(0,st.unlockTimes[nli]-Date.now()):0;
+  const hr=new Date().getHours();
+  const gr=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
+
+  // Recommended method of day
+  const recMethod=METHODS[new Date().getDate()%METHODS.length];
+  const favCount=st.favMethods?.length||0;
+
+  el.innerHTML=`
+  <div style="padding:4px 0 14px;animation:fsu .4s ease both .03s">
+    <p style="font-size:12px;color:var(--tx3);font-weight:600">${gr},</p>
+    <h2 style="font-family:var(--ff);font-weight:900;font-size:21px;margin-top:2px">${uInfo().name} ✨</h2>
+  </div>
+
+  <!-- Daily motivation -->
+  <div class="qcard" style="margin-bottom:13px;animation:fsu .4s ease both .06s">
+    <p class="sl" style="margin-bottom:7px">💬 Mensagem de hoje</p>
+    <p style="font-family:var(--fs);font-size:15px;color:var(--tx1);line-height:1.65;font-style:italic">"${mot.t}"</p>
+    <p style="font-size:10px;color:var(--tx3);margin-top:7px;font-weight:700">— ${mot.a}</p>
+  </div>
+
+  <!-- Progress summary -->
+  <div class="card" style="margin-bottom:13px;animation:fsu .4s ease both .09s;background:linear-gradient(135deg,rgba(29,78,216,.09),rgba(20,184,166,.06));border-color:rgba(37,99,235,.2)">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="position:relative;flex-shrink:0">
+        <svg width="74" height="74" class="rsv">
+          <defs><linearGradient id="rg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient></defs>
+          <circle cx="37" cy="37" r="30" stroke-width="5" class="rtr"/>
+          <circle cx="37" cy="37" r="30" stroke-width="5" class="rfi" stroke="url(#rg1)" stroke-dasharray="${2*Math.PI*30}" stroke-dashoffset="${2*Math.PI*30*(1-pct()/100)}"/>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-family:var(--ff);font-weight:900;font-size:15px">${pct()}%</span></div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <p style="font-family:var(--ff);font-weight:800;font-size:14px;margin-bottom:3px">Jornada Principal</p>
+        <p style="font-size:12px;color:var(--tx2);margin-bottom:8px">${st.completed.length}/${LESSONS.length} lições · ${unlockedCnt()} liberadas</p>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <div class="tg" style="font-size:9px">📚 ${unlockedCnt()} abertas</div>
+          <div class="tg" style="font-size:9px;background:rgba(20,184,166,.09);border-color:rgba(20,184,166,.17);color:var(--t3)">✅ ${st.completed.length} feitas</div>
+          <div class="tg" style="font-size:9px;background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.17);color:var(--a3)">⭐ ${favCount} favs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Current lesson -->
+  ${avIdx!==null?buildCurrCard(LESSONS[avIdx]):buildAllDoneCard()}
+
+  <!-- Next unlock -->
+  ${nli!==null?`<div class="card" style="margin-bottom:13px;animation:fsu .4s ease both .2s">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div><p class="sl" style="margin:0 0 2px">⏱ Próxima liberação</p>
+      <p style="font-size:11px;color:var(--tx2);font-weight:600">${LESSONS[nli].title.substring(0,36)}…</p></div>
+      <div style="text-align:right;flex-shrink:0;margin-left:10px">
+        <div class="cd" style="font-size:19px" id="hcd">${msCD(nms)}</div>
+        <p style="font-size:8px;color:var(--tx3);font-weight:900;margin-top:1px">LIBERANDO EM</p>
+      </div>
+    </div>
+  </div>`:''}
+
+  <!-- Method of the day -->
+  <div style="animation:fsu .4s ease both .23s">
+    <p class="sl" style="margin-bottom:9px">🌟 Método do dia</p>
+    <div class="card" style="cursor:pointer;border-color:rgba(124,58,237,.22);background:rgba(124,58,237,.05)" onclick="openMethod(${recMethod.id})">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="mcrd-icon" style="background:${CATCOLORS[recMethod.cat]};border:1px solid ${CATBORDERS[recMethod.cat]};margin:0;width:44px;height:44px;border-radius:var(--rs);flex-shrink:0">${recMethod.icon}</div>
+        <div style="flex:1;min-width:0">
+          <p style="font-family:var(--ff);font-weight:800;font-size:14px;margin-bottom:3px">${recMethod.title}</p>
+          <p style="font-size:11px;color:var(--tx3)">${recMethod.cat} · ${recMethod.tagline}</p>
+        </div>
+        <span style="font-size:20px;color:var(--tx3)">›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module grid -->
+  <div style="margin-top:16px;animation:fsu .4s ease both .27s">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <p class="sl" style="margin:0">🧭 Explorar plataforma</p>
+    </div>
+    <div class="mgrid">
+      ${MODULES.slice(0,8).map(m=>`
+      <div class="mmod" onclick="handleModule('${m.id}')" style="${m.status==='maintenance'?'opacity:.72':''}">
+        ${m.status==='active'?'':'<div class="mmod-badge"><span class="bdg bmn" style="font-size:8px">🔧</span></div>'}
+        <div class="mmod-icon">${m.icon}</div>
+        <div class="mmod-title">${m.title}</div>
+        <div class="mmod-sub">${m.sub}</div>
+      </div>`).join('')}
+    </div>
+    <div style="text-align:center;margin-top:10px">
+      <button class="btn bs bsm" onclick="showAllModules()">Ver todos os módulos →</button>
+    </div>
+  </div>
+
+  <!-- Coming soon preview -->
+  <div style="margin-top:16px;animation:fsu .4s ease both .31s">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
+      <p class="sl" style="margin:0">🔮 Em breve</p>
+      <button class="btn bg bsm" onclick="setState({tab:'jornadas'})" style="font-size:10px;padding:3px 8px">Ver tudo</button>
+    </div>
+    ${COMINGSOON.slice(0,2).map(s=>`
+    <div class="scrd" style="opacity:.8">
+      <div style="width:38px;height:38px;border-radius:var(--rs);background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">${s.emoji}</div>
+      <div style="flex:1;min-width:0"><p style="font-family:var(--ff);font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.title}</p><p style="font-size:10px;color:var(--tx3)">${s.sub}</p></div>
+      <span class="bdg bsn" style="font-size:8px;flex-shrink:0">${s.label}</span>
+    </div>`).join('')}
+  </div>`;
+
+  if(nli!==null)startCD('hcd',st.unlockTimes[nli]);
+  return el;
+}
+
+function buildCurrCard(lesson){
+  return`<div style="margin-bottom:13px;animation:fsu .4s ease both .13s">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <p class="sl" style="margin:0">⚡ Lição disponível agora</p>
+      <span class="bdg bav">● Disponível</span>
+    </div>
+    <div class="card card-gw" style="cursor:pointer" onclick="openLesson(${lesson.id})">
+      <div class="tmb" style="margin-bottom:12px">
+        <img src="https://img.youtube.com/vi/${lesson.embedId}/hqdefault.jpg" alt="${lesson.title}" onerror="this.style.display='none'"/>
+        <div class="tmbov"><div class="playbtn">▶</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        <span class="tg" style="background:rgba(20,184,166,.09);border-color:rgba(20,184,166,.17);color:var(--t3)">${lesson.tag}</span>
+        <span style="font-size:10px;color:var(--tx3)">⏱ ${lesson.duration}</span>
+        <span style="font-size:10px;color:var(--tx3)">Lição ${lesson.id}/${LESSONS.length}</span>
+      </div>
+      <h3 style="font-family:var(--ff);font-weight:800;font-size:15px;line-height:1.4;margin-bottom:7px">${lesson.title}</h3>
+      <p style="font-size:12px;color:var(--tx2);line-height:1.65;margin-bottom:12px">${lesson.summary.substring(0,100)}…</p>
+      <button class="btn bp bfull" onclick="event.stopPropagation();openLesson(${lesson.id})">▶ Assistir lição</button>
+    </div>
+  </div>`;
+}
+function buildAllDoneCard(){return`<div class="card" style="text-align:center;padding:26px 14px;margin-bottom:13px;background:linear-gradient(135deg,rgba(34,197,94,.07),rgba(20,184,166,.06));border-color:rgba(34,197,94,.17)"><div style="font-size:42px;margin-bottom:9px">🏆</div><h3 style="font-family:var(--ff);font-weight:900;font-size:16px;margin-bottom:5px">Incrível!</h3><p style="font-size:12px;color:var(--tx2)">Você concluiu todas as lições disponíveis!</p></div>`;}
+
+// ══════════════════════════════════════════════════
+// MODULE HANDLER
+// ══════════════════════════════════════════════════
+function handleModule(id){
+  if(id==='jornadas')setState({tab:'jornadas'});
+  else if(id==='metodos')setState({tab:'metodos'});
+  else if(id==='anotacoes'||id==='favoritos')setState({tab:id==='favoritos'?'anotacoes':'anotacoes'});
+  else if(id==='config'||id==='perfil')setState({tab:'perfil'});
+  else showMaintenance(MODULES.find(m=>m.id===id));
+}
+function showAllModules(){
+  const ovl=document.createElement('div');
+  ovl.className='ovl';
+  ovl.onclick=e=>{if(e.target===ovl)ovl.remove();};
+  ovl.innerHTML=`<div class="sht">
+    <div class="hdl"></div>
+    <p style="font-family:var(--ff);font-weight:900;font-size:18px;margin-bottom:14px">Todos os módulos</p>
+    <div class="mgrid">
+      ${MODULES.map(m=>`<div class="mmod" onclick="ovl.remove();handleModule('${m.id}')" style="${m.status==='maintenance'?'opacity:.7':''}">
+        ${m.status==='active'?'':`<div class="mmod-badge"><span class="bdg bmn" style="font-size:8px">🔧</span></div>`}
+        <div class="mmod-icon">${m.icon}</div>
+        <div class="mmod-title">${m.title}</div>
+        <div class="mmod-sub">${m.sub}</div>
+      </div>`).join('')}
+    </div>
+    <button class="btn bs bfull" style="margin-top:14px" onclick="this.closest('.ovl').remove()">Fechar</button>
+  </div>`;
+  document.getElementById('app').appendChild(ovl);
+}
+function showMaintenance(mod){
+  if(!mod)mod={icon:'🔧',title:'Esta área'};
+  const msgs=[
+    'Estamos preparando novos conteúdos para você.',
+    'Essa funcionalidade estará disponível em breve.',
+    'Novidades estão sendo adicionadas nesta seção.',
+    'Nossa equipe está trabalhando com dedicação nessa área.'
+  ];
+  const msg=msgs[Math.floor(Math.random()*msgs.length)];
+  const ovl=document.createElement('div');
+  ovl.className='ovl center-modal';
+  ovl.onclick=e=>{if(e.target===ovl)ovl.remove();};
+  ovl.innerHTML=`<div class="cbox">
+    <div style="font-size:52px;margin-bottom:14px;animation:flt 3s ease-in-out infinite">${mod.icon}</div>
+    <div class="bdg bmn" style="margin-bottom:12px;font-size:10px">🔧 Em manutenção</div>
+    <h3 style="font-family:var(--ff);font-weight:900;font-size:19px;margin-bottom:9px">${mod.title}</h3>
+    <p style="font-size:13px;color:var(--tx2);line-height:1.7;margin-bottom:12px">Esta área está em manutenção.</p>
+    <p style="font-size:13px;color:var(--tx2);line-height:1.7;margin-bottom:16px">${msg}</p>
+    <div class="card" style="margin-bottom:14px;background:linear-gradient(135deg,rgba(37,99,235,.07),rgba(20,184,166,.06))">
+      <p style="font-size:12px;color:var(--tx2);line-height:1.65">💡 Enquanto isso, explore a seção de <strong>Métodos de Estudo</strong> com 100 técnicas disponíveis agora.</p>
+    </div>
+    <button class="btn bp bfull" style="margin-bottom:9px" onclick="this.closest('.ovl').remove();setState({tab:'metodos'})">Explorar Métodos</button>
+    <button class="btn bs bfull" onclick="toast('Avisaremos quando essa área estiver disponível! 🔔','✅');this.closest('.ovl').remove()">🔔 Me avisar quando liberar</button>
+    <button class="btn bg bfull" style="margin-top:6px" onclick="this.closest('.ovl').remove()">Voltar</button>
+  </div>`;
+  document.getElementById('app').appendChild(ovl);
+}
+
+// ══════════════════════════════════════════════════
+// MÉTODOS DE ESTUDO
+// ══════════════════════════════════════════════════
+function buildMetodos(){
+  const el=document.createElement('div');
+  el.style.padding='0 14px 14px';
+  const filtered=filteredMethods();
+
+  el.innerHTML=`
+  <div style="padding:4px 0 14px;animation:fsu .4s ease both">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">
+      <h2 style="font-family:var(--ff);font-weight:900;font-size:21px">Métodos 🧪</h2>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="bdg bav" style="font-size:8px">${METHODS.length} métodos</span>
+        ${(st.favMethods?.length||0)>0?`<span class="bdg" style="background:rgba(245,158,11,.12);color:var(--a3);border-color:rgba(245,158,11,.2);font-size:8px">⭐ ${st.favMethods.length} favs</span>`:''}
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--tx3)">Biblioteca completa de técnicas de aprendizagem</p>
+  </div>
+
+  <!-- Search -->
+  <div class="srch" style="margin-bottom:12px;animation:fsu .4s ease both .05s">
+    <span style="font-size:16px;color:var(--tx3)">🔍</span>
+    <input placeholder="Buscar métodos…" value="${st.methodsSearch||''}" oninput="st.methodsSearch=this.value;renderMethodsList()" id="msrch"/>
+  </div>
+
+  <!-- Category filters -->
+  <div class="chips" style="margin-bottom:14px;animation:fsu .4s ease both .08s">
+    ${['Todos',...CATS].map(c=>`<div class="chip ${st.methodsCat===c?'on':''}" onclick="setState({methodsCat:'${c}',methodsSearch:''});document.getElementById('msrch').value=''">${CATICONS[c]||''} ${c}</div>`).join('')}
+  </div>
+
+  <!-- Favorites shortcut -->
+  ${(st.favMethods?.length||0)>0?`
+  <div style="margin-bottom:14px;animation:fsu .4s ease both .1s">
+    <p class="sl" style="margin-bottom:8px">⭐ Meus favoritos (${st.favMethods.length})</p>
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">
+      ${st.favMethods.slice(0,4).map(id=>{const m=METHODS.find(x=>x.id===id);if(!m)return'';return`<div onclick="openMethod(${m.id})" style="flex-shrink:0;background:var(--sf);border:1px solid var(--bdr);border-radius:var(--rs);padding:10px 13px;cursor:pointer;min-width:120px;max-width:140px"><div style="font-size:20px;margin-bottom:5px">${m.icon}</div><p style="font-family:var(--ff);font-weight:700;font-size:11px;line-height:1.3">${m.title}</p></div>`;}).join('')}
+    </div>
+  </div>`:''}
+
+  <!-- Results count -->
+  <p style="font-size:11px;color:var(--tx3);margin-bottom:10px;animation:fsu .4s ease both .11s">${filtered.length} método${filtered.length!==1?'s':''} encontrado${filtered.length!==1?'s':''}</p>
+
+  <!-- Methods list -->
+  <div id="mlist">${buildMethodCards(filtered)}</div>`;
+
+  return el;
+}
+
+function buildMethodCards(methods){
+  if(methods.length===0)return`<div class="empty"><div class="empty-icon">🔍</div><p>Nenhum método encontrado.<br>Tente outra busca.</p></div>`;
+  return methods.map((m,i)=>{
+    const isFav=st.favMethods?.includes(m.id);
+    return`<div class="mcrd" style="margin-bottom:9px;animation:fsu .35s ease both ${Math.min(i,.15)*0.04}s" onclick="openMethod(${m.id})">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div style="width:44px;height:44px;border-radius:var(--rs);background:${CATCOLORS[m.cat]};border:1px solid ${CATBORDERS[m.cat]};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${m.icon}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="bdg" style="background:${CATCOLORS[m.cat]};color:${CATBORDERS[m.cat].replace('.22','1').replace('rgba','rgba').replace('0.22','0.8')};border:1px solid ${CATBORDERS[m.cat]};font-size:8px">${m.cat}</span>
+            <span style="font-size:9px;font-weight:800;color:${diffColor(m.diff)}">● ${diffLabel(m.diff)}</span>
+          </div>
+          <p style="font-family:var(--ff);font-weight:800;font-size:14px;line-height:1.3;margin-bottom:3px">${m.title}</p>
+          <p style="font-size:11px;color:var(--tx3);line-height:1.4">${m.tagline}</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <span onclick="event.stopPropagation();toggleFav(${m.id})" style="font-size:16px;cursor:pointer">${isFav?'⭐':'☆'}</span>
+          <span style="font-size:16px;color:var(--tx3)">›</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderMethodsList(){
+  const el=document.getElementById('mlist');
+  if(el)el.innerHTML=buildMethodCards(filteredMethods());
+}
+
+function toggleFav(id){
+  let favs=st.favMethods||[];
+  if(favs.includes(id))favs=favs.filter(x=>x!==id);
+  else favs=[...favs,id];
+  setState({favMethods:favs});
+  toast(favs.includes(id)?'Adicionado aos favoritos ⭐':'Removido dos favoritos','☆');
+}
+
+function openMethod(id){
+  const m=METHODS.find(x=>x.id===id);
+  if(!m)return;
+  // Track recent
+  let rec=st.recentMethods||[];
+  rec=rec.filter(x=>x!==id);
+  rec.unshift(id);
+  if(rec.length>10)rec.pop();
+  setState({activeMethod:id,recentMethods:rec});
+}
+
+function renderMethodDetail(id){
+  const m=METHODS.find(x=>x.id===id);
+  if(!m)return document.createElement('div');
+  const isFav=st.favMethods?.includes(id);
+
+  const el=document.createElement('div');
+  el.style.cssText='display:flex;flex-direction:column;height:100%;position:relative;z-index:1;animation:fi .22s ease';
+  el.innerHTML=`
+  <div style="display:flex;align-items:center;gap:9px;padding:max(12px,var(--st)) 13px 9px;flex-shrink:0;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--bdr)">
+    <button class="btn bg" style="padding:6px;font-size:18px;min-width:36px;min-height:36px" onclick="setState({activeMethod:null})">←</button>
+    <div style="flex:1;min-width:0">
+      <p style="font-size:9px;color:var(--tx3);font-weight:900;font-family:var(--ff);text-transform:uppercase;letter-spacing:.08em">Método de Estudo</p>
+      <p style="font-family:var(--ff);font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.title}</p>
+    </div>
+    <button onclick="toggleFav(${m.id})" style="background:none;border:none;font-size:22px;cursor:pointer;padding:2px">${isFav?'⭐':'☆'}</button>
+  </div>
+  <div class="scr">
+    <div style="padding:14px">
+      <!-- Header card -->
+      <div style="background:linear-gradient(135deg,${CATCOLORS[m.cat]},rgba(37,99,235,.05));border:1px solid ${CATBORDERS[m.cat]};border-radius:var(--r);padding:20px;margin-bottom:14px;text-align:center">
+        <div style="font-size:52px;margin-bottom:10px;animation:flt 3s ease-in-out infinite">${m.icon}</div>
+        <div style="display:flex;justify-content:center;gap:7px;margin-bottom:10px">
+          <span class="bdg" style="background:${CATCOLORS[m.cat]};color:var(--tx2);border:1px solid ${CATBORDERS[m.cat]}">${m.cat}</span>
+          <span class="bdg" style="background:transparent;color:${diffColor(m.diff)};border:1px solid ${diffColor(m.diff).replace('var(--','rgba(').replace(')',',.22)')}">● ${diffLabel(m.diff)}</span>
+        </div>
+        <h2 style="font-family:var(--ff);font-weight:900;font-size:20px;margin-bottom:7px">${m.title}</h2>
+        <p style="font-family:var(--fs);font-size:14px;color:var(--tx2);font-style:italic">${m.tagline}</p>
+      </div>
+
+      <!-- Description -->
+      <div class="card" style="margin-bottom:11px">
+        <p class="sl" style="margin-bottom:8px">📋 O que é</p>
+        <p style="font-size:14px;color:var(--tx2);line-height:1.7">${m.desc}</p>
+      </div>
+
+      <!-- When to use -->
+      <div class="ins" style="margin-bottom:11px">
+        <p class="sl" style="margin-bottom:8px;color:var(--b5)">🕐 Quando usar</p>
+        <p style="font-size:14px;color:var(--tx1);line-height:1.7">${m.when}</p>
+      </div>
+
+      <!-- How to apply -->
+      <div class="card" style="margin-bottom:11px">
+        <p class="sl" style="margin-bottom:8px">⚙️ Como aplicar</p>
+        <p style="font-size:14px;color:var(--tx2);line-height:1.7">${m.how}</p>
+      </div>
+
+      <!-- Example -->
+      <div style="background:linear-gradient(135deg,rgba(245,158,11,.07),rgba(252,211,77,.05));border:1px solid rgba(245,158,11,.17);border-left:3px solid var(--a3);border-radius:var(--rs);padding:14px;margin-bottom:11px">
+        <p class="sl" style="margin-bottom:8px;color:var(--a3)">💡 Exemplo prático</p>
+        <p style="font-size:14px;color:var(--tx1);line-height:1.7;font-style:italic">${m.example}</p>
+      </div>
+
+      <!-- Action tip -->
+      <div class="apl" style="margin-bottom:16px">
+        <p class="sl" style="margin-bottom:8px;color:var(--g3)">🎯 Dica de ação</p>
+        <p style="font-size:14px;color:var(--tx1);line-height:1.7"><strong>${m.tip}</strong></p>
+      </div>
+
+      <!-- CTA buttons -->
+      <button class="btn bp bfull" style="margin-bottom:9px" onclick="toast('Método salvo para praticar hoje! 🎯','✅')">Praticar esse método hoje</button>
+      <button class="btn bs bfull" onclick="toggleFav(${m.id})">${isFav?'⭐ Remover dos favoritos':'☆ Salvar nos favoritos'}</button>
+
+      <!-- More from category -->
+      <div style="margin-top:18px">
+        <p class="sl" style="margin-bottom:9px">Mais métodos de ${m.cat}</p>
+        ${METHODS.filter(x=>x.cat===m.cat&&x.id!==m.id).slice(0,3).map(x=>`
+        <div onclick="openMethod(${x.id})" style="display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--sf);border:1px solid var(--bdr);border-radius:var(--rs);margin-bottom:7px;cursor:pointer">
+          <span style="font-size:20px">${x.icon}</span>
+          <div style="flex:1;min-width:0">
+            <p style="font-family:var(--ff);font-weight:700;font-size:12px">${x.title}</p>
+            <p style="font-size:10px;color:var(--tx3)">${x.tagline}</p>
+          </div>
+          <span style="font-size:16px;color:var(--tx3)">›</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+  return el;
+}
+
+// ══════════════════════════════════════════════════
+// JORNADAS TAB
+// ══════════════════════════════════════════════════
+function buildJornadas(){
+  const el=document.createElement('div');
+  el.style.padding='0 14px 14px';
+  el.innerHTML=`
+  <div style="padding:4px 0 14px;animation:fsu .4s ease both">
+    <h2 style="font-family:var(--ff);font-weight:900;font-size:21px;margin-bottom:3px">Jornadas 🗺️</h2>
+    <p style="font-size:12px;color:var(--tx3)">Trilhas de aprendizagem estruturadas</p>
+  </div>
+  <p class="sl" style="animation:fsu .4s ease both .05s">Jornada ativa</p>
+  <div class="card card-gw" style="margin-bottom:16px;cursor:pointer;animation:fsu .4s ease both .07s" onclick="setState({tab:'home'})">
+    <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px">
+      <div style="width:48px;height:48px;border-radius:var(--rs);background:linear-gradient(135deg,var(--b2),var(--t1));display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📘</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+          <span class="bdg bav">● Em andamento</span><span class="bdg bnt">Principal</span>
+        </div>
+        <p style="font-family:var(--ff);font-weight:800;font-size:14px">Método de Estudo Completo</p>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--tx3);margin-bottom:7px">
+      <span>${st.completed.length} concluídas</span><span>${LESSONS.length} lições</span><span>${pct()}% completo</span>
+    </div>
+    <div class="pb"><div class="pf" style="width:${pct()}%"></div></div>
+  </div>
+  <p class="sl" style="animation:fsu .4s ease both .12s">Mais jornadas</p>
+  ${JOURNEYS.filter(j=>j.id!=='main').map((j,i)=>{
+    const sl=j.status==='active'?'bav':j.status==='locked'?'blk':'bsn';
+    const slb=j.status==='active'?'● Disponível':j.status==='locked'?'🔒 Bloqueada':'🔮 Em breve';
+    return`<div class="jcrd" style="animation:fsu .4s ease both ${.14+i*.05}s;${j.status!=='active'?'opacity:.75':''}" onclick="${j.status==='active'?`showJourneyModal('${j.id}','${j.title}','${j.emoji}')`:j.status==='locked'?`toast('Esta jornada será liberada em breve!','🔒')`:`toast('Esta jornada está chegando. Aguarde!','🔮')`}">
+      <div class="jhead" style="background:${j.grad}"><div class="flt">${j.emoji}</div></div>
+      <div class="jbody">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+          <p style="font-family:var(--ff);font-weight:800;font-size:13px;flex:1;min-width:0;margin-right:7px">${j.title}</p>
+          <span class="bdg ${sl}" style="font-size:8px;flex-shrink:0">${slb}</span>
+        </div>
+        <p style="font-size:11px;color:var(--tx3)">${j.lessons} lições · ${j.status==='active'?'Disponível':j.status==='locked'?'Em breve':'Novidade'}</p>
+        ${j.status==='active'?`<div class="pb" style="margin-top:7px"><div class="pf" style="width:0%"></div></div>`:''}
+      </div>
+    </div>`;
+  }).join('')}
+  <div class="dvd" style="margin:18px 0 14px"></div>
+  <p class="sl" style="margin-bottom:9px">🔮 Em breve — novos conteúdos</p>
+  ${COMINGSOON.map((s,i)=>`<div class="scrd" style="animation:fsu .4s ease both ${i*.05}s;opacity:.78">
+    <div style="width:40px;height:40px;border-radius:var(--rs);background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${s.emoji}</div>
+    <div style="flex:1;min-width:0"><p style="font-family:var(--ff);font-weight:700;font-size:12px">${s.title}</p><p style="font-size:10px;color:var(--tx3)">${s.sub}</p></div>
+    <span class="bdg bsn" style="font-size:8px;flex-shrink:0">${s.label}</span>
+  </div>`).join('')}`;
+  return el;
+}
+
+function showJourneyModal(id,title,emoji){
+  const ovl=document.createElement('div');
+  ovl.className='ovl';
+  ovl.onclick=e=>{if(e.target===ovl)ovl.remove();};
+  ovl.innerHTML=`<div class="sht">
+    <div class="hdl"></div>
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:50px;margin-bottom:9px;animation:flt 3s ease-in-out infinite">${emoji}</div>
+      <h3 style="font-family:var(--ff);font-weight:900;font-size:19px;margin-bottom:5px">${title}</h3>
+      <p style="font-size:12px;color:var(--tx2);line-height:1.65">Conteúdo completo sendo preparado. Em breve você terá acesso.</p>
+    </div>
+    <div class="card" style="margin-bottom:13px;background:linear-gradient(135deg,rgba(37,99,235,.07),rgba(20,184,166,.06))">
+      <p style="font-size:12px;color:var(--tx2);line-height:1.65">💡 Enquanto aguarda, explore os <strong>100 Métodos de Estudo</strong> disponíveis agora!</p>
+    </div>
+    <button class="btn bp bfull" onclick="this.closest('.ovl').remove();setState({tab:'metodos'})">Explorar Métodos →</button>
+    <button class="btn bs bfull" style="margin-top:8px" onclick="this.closest('.ovl').remove()">Fechar</button>
+  </div>`;
+  document.getElementById('app').appendChild(ovl);
+}
+
+// ══════════════════════════════════════════════════
+// PROGRESSO TAB
+// ══════════════════════════════════════════════════
+function buildProgress(){
+  const el=document.createElement('div');
+  el.style.padding='0 14px 14px';
+  const totalMins=st.completed.reduce((a,id)=>{const l=LESSONS.find(x=>x.id===id);return a+(l?parseInt(l.duration):0);},0);
+  const hrs=(totalMins/60).toFixed(1);
+  el.innerHTML=`
+  <div style="padding:4px 0 14px;animation:fsu .4s ease both">
+    <h2 style="font-family:var(--ff);font-weight:900;font-size:21px;margin-bottom:3px">Progresso 📈</h2>
+    <p style="font-size:12px;color:var(--tx3)">Acompanhe sua evolução completa</p>
+  </div>
+  <!-- Big ring -->
+  <div class="card" style="text-align:center;padding:26px 14px;margin-bottom:13px;animation:fsu .4s ease both .05s;background:linear-gradient(135deg,rgba(29,78,216,.08),rgba(20,184,166,.05))">
+    <div style="display:inline-block;position:relative">
+      <svg width="126" height="126" class="rsv">
+        <defs><linearGradient id="rg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient></defs>
+        <circle cx="63" cy="63" r="50" stroke-width="7" class="rtr"/>
+        <circle cx="63" cy="63" r="50" stroke-width="7" class="rfi" stroke="url(#rg2)" stroke-dasharray="${2*Math.PI*50}" stroke-dashoffset="${2*Math.PI*50*(1-pct()/100)}"/>
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <span style="font-family:var(--ff);font-weight:900;font-size:28px;background:linear-gradient(135deg,var(--b4),var(--t3));-webkit-background-clip:text;-webkit-text-fill-color:transparent">${pct()}%</span>
+        <span style="font-size:9px;color:var(--tx3);font-weight:800">completo</span>
+      </div>
+    </div>
+    <p style="font-family:var(--ff);font-weight:800;font-size:14px;margin-top:12px">${pct()<30?'Você está começando! 🌱':pct()<70?'Ótimo ritmo! 💪':pct()<100?'Quase lá! 🚀':'Jornada completa! 🏆'}</p>
+    <p style="font-size:11px;color:var(--tx3);margin-top:3px">${pct()<100?`${LESSONS.length-st.completed.length} lições restantes`:'Parabéns por completar tudo!'}</p>
+  </div>
+  <!-- Stats grid -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px;animation:fsu .4s ease both .09s">
+    <div class="stat"><div class="sv" style="background:linear-gradient(135deg,var(--b4),var(--t3));-webkit-background-clip:text;-webkit-text-fill-color:transparent">${st.completed.length}</div><div class="sl2">Lições concluídas</div></div>
+    <div class="stat"><div class="sv" style="color:var(--a3)">🔥 ${uInfo().streak}</div><div class="sl2">Dias consecutivos</div></div>
+    <div class="stat"><div class="sv" style="color:var(--t3)">${hrs}h</div><div class="sl2">Horas assistidas</div></div>
+    <div class="stat"><div class="sv" style="color:var(--g3)">${noteCnt()}</div><div class="sl2">Anotações salvas</div></div>
+    <div class="stat"><div class="sv" style="color:var(--v3)">${st.favMethods?.length||0}</div><div class="sl2">Métodos favoritos</div></div>
+    <div class="stat"><div class="sv" style="color:var(--b4)">${unlockedCnt()}</div><div class="sl2">Lições liberadas</div></div>
+  </div>
+  <!-- Consistency calendar -->
+  <div class="card" style="margin-bottom:13px;animation:fsu .4s ease both .13s">
+    <p class="sl" style="margin-bottom:11px">Consistência — últimos 21 dias</p>
+    <div style="display:flex;gap:3px;flex-wrap:wrap">
+      ${Array(21).fill(0).map((_,i)=>{const on=i>=21-Math.min(uInfo().streak,21);return`<div style="width:calc((100% - ${20*3}px)/21);aspect-ratio:1;border-radius:3px;background:${on?'linear-gradient(135deg,var(--b3),var(--t2))':'var(--sf2)'};opacity:${on?1:.35}"></div>`;}).join('')}
+    </div>
+    <p style="font-size:11px;color:var(--tx3);margin-top:9px">Ritmo ${uInfo().streak>=7?'excelente 🔥':uInfo().streak>=3?'consistente 💪':'iniciando 🌱'}</p>
+  </div>
+  <!-- Methods explored -->
+  <div class="card" style="margin-bottom:13px;animation:fsu .4s ease both .16s">
+    <p class="sl" style="margin-bottom:8px">Exploração de Métodos</p>
+    ${CATS.map(cat=>{
+      const total=METHODS.filter(m=>m.cat===cat).length;
+      const fav=(st.favMethods||[]).filter(id=>METHODS.find(m=>m.id===id&&m.cat===cat)).length;
+      return`<div style="margin-bottom:9px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px">
+          <span style="font-weight:700">${CATICONS[cat]} ${cat}</span>
+          <span style="color:var(--tx3)">${total} métodos · ${fav} favs</span>
+        </div>
+        <div class="pb"><div class="pf" style="width:${Math.round(fav/total*100)}%;background:linear-gradient(90deg,${CATBORDERS[cat].replace('.22','1')},var(--b4))"></div></div>
+      </div>`;
+    }).join('')}
+  </div>
+  <!-- Completed lessons -->
+  <div style="animation:fsu .4s ease both .2s">
+    <p class="sl" style="margin-bottom:9px">Lições concluídas</p>
+    ${st.completed.length===0?`<div class="empty"><div class="empty-icon">📚</div><p>Nenhuma lição concluída ainda.</p></div>`:
+      st.completed.map(id=>{
+        const l=LESSONS.find(x=>x.id===id);if(!l)return'';
+        return`<div class="card" style="margin-bottom:7px;display:flex;align-items:center;gap:10px;padding:10px 12px">
+          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--t1),var(--g2));display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">✓</div>
+          <div style="flex:1;min-width:0"><p style="font-family:var(--ff);font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l.title}</p><p style="font-size:10px;color:var(--tx3)">${l.duration} · ${l.tag}</p></div>
+        </div>`;
+      }).join('')}
+  </div>`;
+  return el;
+}
+
+// ══════════════════════════════════════════════════
+// NOTAS TAB
+// ══════════════════════════════════════════════════
+function buildNotas(){
+  const el=document.createElement('div');
+  el.style.padding='0 14px 14px';
+  const hasNotes=Object.values(st.notes).some(n=>n&&n.trim());
+  const favs=st.favMethods||[];
+  el.innerHTML=`
+  <div style="padding:4px 0 14px;animation:fsu .4s ease both">
+    <h2 style="font-family:var(--ff);font-weight:900;font-size:21px;margin-bottom:3px">Notas & Favoritos 📝</h2>
+    <p style="font-size:12px;color:var(--tx3)">${noteCnt()} notas · ${favs.length} métodos favoritos</p>
+  </div>
+
+  <!-- Tabs -->
+  <div style="display:flex;gap:7px;margin-bottom:14px;animation:fsu .4s ease both .05s">
+    <button class="btn ${st.subTab!=='favs'?'bp':'bs'} bsm" onclick="setState({subTab:''})">📝 Anotações</button>
+    <button class="btn ${st.subTab==='favs'?'bp':'bs'} bsm" onclick="setState({subTab:'favs'})">⭐ Favoritos (${favs.length})</button>
+  </div>
+
+  ${st.subTab==='favs'?buildFavsList():buildNotesList(hasNotes)}`;
+  return el;
+}
+
+function buildNotesList(hasNotes){
+  if(!hasNotes)return`<div class="empty"><div class="empty-icon">📝</div><p>Suas anotações das lições aparecerão aqui.<br>Abra uma lição e comece a escrever.</p></div>`;
+  return LESSONS.map((lesson,i)=>{
+    const note=st.notes[lesson.id];
+    if(!note||!note.trim())return'';
+    return`<div class="ncard" style="animation:fsu .4s ease both ${i*.05}s">
+      <p class="ntag">Lição ${lesson.id} · ${lesson.tag}</p>
+      <p style="font-family:var(--ff);font-weight:700;font-size:12px;margin-bottom:7px;line-height:1.3">${lesson.title}</p>
+      <p style="font-size:12px;color:var(--tx2);line-height:1.65;white-space:pre-wrap">${note.substring(0,260)}${note.length>260?'…':''}</p>
+      <button class="btn bs bsm" style="margin-top:10px" onclick="openLesson(${lesson.id})">Abrir lição →</button>
+    </div>`;
+  }).join('');
+}
+
+function buildFavsList(){
+  const favs=st.favMethods||[];
+  if(!favs.length)return`<div class="empty"><div class="empty-icon">⭐</div><p>Nenhum método favorito ainda.<br>Explore os métodos e salve seus favoritos.</p><button class="btn bp" style="margin-top:14px" onclick="setState({tab:'metodos'})">Explorar Métodos</button></div>`;
+  return favs.map((id,i)=>{
+    const m=METHODS.find(x=>x.id===id);if(!m)return'';
+    return`<div class="ncard" style="animation:fsu .4s ease both ${i*.05}s;cursor:pointer" onclick="openMethod(${m.id})">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:38px;height:38px;border-radius:var(--rs);background:${CATCOLORS[m.cat]};border:1px solid ${CATBORDERS[m.cat]};display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${m.icon}</div>
+        <div style="flex:1;min-width:0">
+          <p class="ntag">${m.cat}</p>
+          <p style="font-family:var(--ff);font-weight:700;font-size:13px">${m.title}</p>
+          <p style="font-size:11px;color:var(--tx3)">${m.tagline}</p>
+        </div>
+        <span onclick="event.stopPropagation();toggleFav(${m.id})" style="font-size:18px;cursor:pointer">⭐</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════
+// PERFIL TAB
+// ══════════════════════════════════════════════════
+function buildPerfil(){
+  const el=document.createElement('div');
+  el.style.padding='0 14px 14px';
+  const goals=[{id:'geral',l:'📚 Geral'},{id:'concursos',l:'🏛️ Concursos'},{id:'faculdade',l:'🎓 Faculdade'},{id:'idiomas',l:'🌍 Idiomas'},{id:'dev',l:'💻 Dev'},{id:'outros',l:'🎯 Outros'}];
+  el.innerHTML=`
+  <div style="padding:4px 0 14px;animation:fsu .4s ease both">
+    <h2 style="font-family:var(--ff);font-weight:900;font-size:21px;margin-bottom:3px">Perfil & Config ⚙️</h2>
+  </div>
+  <div class="card" style="text-align:center;padding:24px 14px;margin-bottom:13px;animation:fsu .4s ease both .04s">
+    <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--b2),var(--t1));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px">${uInfo().emoji}</div>
+    <h3 style="font-family:var(--ff);font-weight:900;font-size:17px;margin-bottom:3px">${uInfo().name}</h3>
+    <p style="font-size:11px;color:var(--tx3)">${uInfo().plan} · ${uInfo().streak} dias de consistência</p>
+    <div style="display:flex;justify-content:center;gap:10px;margin-top:12px">
+      <div style="text-align:center"><p style="font-family:var(--ff);font-weight:900;font-size:18px">${st.completed.length}</p><p style="font-size:10px;color:var(--tx3)">Lições</p></div>
+      <div style="width:1px;background:var(--bdr)"></div>
+      <div style="text-align:center"><p style="font-family:var(--ff);font-weight:900;font-size:18px">${st.favMethods?.length||0}</p><p style="font-size:10px;color:var(--tx3)">Métodos favs</p></div>
+      <div style="width:1px;background:var(--bdr)"></div>
+      <div style="text-align:center"><p style="font-family:var(--ff);font-weight:900;font-size:18px">${noteCnt()}</p><p style="font-size:10px;color:var(--tx3)">Notas</p></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:13px;animation:fsu .4s ease both .09s">
+    <p class="sl" style="margin-bottom:12px">Preferências</p>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bdr)">
+      <div><p style="font-weight:700;font-size:13px;font-family:var(--ff)">Modo escuro</p><p style="font-size:10px;color:var(--tx3)">Interface atual</p></div>
+      <div class="tog ${st.darkMode?'on':''}" onclick="toggleDark()"><div class="tk"></div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bdr)">
+      <div><p style="font-weight:700;font-size:13px;font-family:var(--ff)">Lembretes</p><p style="font-size:10px;color:var(--tx3)">Novas liberações</p></div>
+      <div class="tog ${st.reminderOn?'on':''}" onclick="setState({reminderOn:!st.reminderOn});toast(st.reminderOn?'Lembretes ativados 🔔':'Lembretes desativados','⚙️')"><div class="tk"></div></div>
+    </div>
+    <div style="padding:9px 0">
+      <p style="font-weight:700;font-size:13px;font-family:var(--ff);margin-bottom:9px">Objetivo de estudo</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${goals.map(g=>`<button onclick="setState({studyGoal:'${g.id}'})" class="btn ${st.studyGoal===g.id?'bp':'bs'}" style="font-size:10px;padding:6px 11px">${g.l}</button>`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:13px;animation:fsu .4s ease both .13s">
+    <p class="sl" style="margin-bottom:12px">Dados & Ações</p>
+    <button class="btn bs bfull" style="margin-bottom:8px" onclick="exportNotes()">📤 Exportar anotações</button>
+    <button class="btn bs bfull" style="margin-bottom:8px;color:var(--a3)" onclick="resetProgress()">🔄 Reiniciar progresso</button>
+    <button class="btn bs bfull" style="color:#f87171" onclick="doLogout()">🚪 Sair da conta</button>
+  </div>
+
+  <div style="text-align:center;padding:14px 0;animation:fsu .4s ease both .17s">
+    <p style="font-family:var(--ff);font-weight:900;font-size:19px;background:linear-gradient(135deg,var(--b4),var(--t3));-webkit-background-clip:text;-webkit-text-fill-color:transparent">EstudoApp</p>
+    <p style="font-size:11px;color:var(--tx4);margin-top:3px">v3 · 100 métodos · 8 jornadas · Plataforma completa</p>
+  </div>`;
+  return el;
+}
+
+function toggleDark(){setState({darkMode:!st.darkMode});toast(st.darkMode?'Modo escuro ativado 🌙':'Modo claro ativado ☀️','✨');}
+function doLogout(){if(confirm('Sair da conta?'))setState({loggedIn:false,user:null,loginEmail:'',loginPass:''});}
+function resetProgress(){if(confirm('Reiniciar todo o progresso?')){const now=Date.now();setState({completed:[],notes:{},streakDays:1,favMethods:[],recentMethods:[],unlockTimes:LESSONS.map((_,i)=>now+i*12*60*60*1000),tab:'home'});toast('Progresso reiniciado','🔄');}}
+function exportNotes(){let txt='EstudoApp — Minhas Anotações\n'+'='.repeat(38)+'\n\n';LESSONS.forEach(l=>{const n=st.notes[l.id];if(n&&n.trim())txt+=`## Lição ${l.id}: ${l.title}\n${n.trim()}\n\n`;});if(txt.split('\n').length<=3){toast('Nenhuma anotação para exportar','📝');return;}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='anotacoes-studypath.txt';a.click();toast('Exportado! 📥','✅');}
+
+// ══════════════════════════════════════════════════
+// LESSON SCREEN
+// ══════════════════════════════════════════════════
+function openLesson(id){
+  const now=Date.now();
+  if(now-st.lastOpenTime<5000&&st.lastOpenTime>0){
+    st.rapidCount=(st.rapidCount||0)+1;
+    if(st.rapidCount>=2&&!st.fastAccessShown){
+      setState({activeLesson:id,lastOpenTime:now,fastAccessShown:true});
+      showCalmModal();return;
+    }
+  } else {st.rapidCount=0;}
+  setState({activeLesson:id,lastOpenTime:now});
+}
+
+function showCalmModal(){
+  const ovl=document.createElement('div');
+  ovl.className='ovl';
+  ovl.innerHTML=`<div class="sht">
+    <div class="hdl"></div>
+    <div style="text-align:center;padding:4px 0 14px">
+      <div style="font-size:50px;margin-bottom:12px;animation:flt 3s ease-in-out infinite">👀</div>
+      <h3 style="font-family:var(--ff);font-weight:900;font-size:21px;margin-bottom:9px">Calma aí 👀</h3>
+      <p style="font-size:14px;color:var(--tx2);line-height:1.7;margin-bottom:9px">Você acessou muito rápido. Respira, absorve o conteúdo e avance no seu ritmo.</p>
+      <p style="font-size:13px;color:var(--tx3);line-height:1.65">Aprender melhor é mais importante do que correr.</p>
+    </div>
+    <div class="card" style="margin:13px 0;background:linear-gradient(135deg,rgba(37,99,235,.07),rgba(20,184,166,.06))">
+      <p style="font-size:12px;color:var(--tx2);line-height:1.65">💡 Seu progresso fica mais forte quando você realmente processa cada etapa.</p>
+    </div>
+    <button class="btn bp bfull" style="font-size:14px;padding:13px" onclick="this.closest('.ovl').remove()">Entendi, vou com calma</button>
+  </div>`;
+  document.getElementById('app').appendChild(ovl);
+}
+
+function closeLesson(){setState({activeLesson:null});}
+
+function renderLesson(id){
+  const lesson=LESSONS.find(l=>l.id===id);
+  if(!lesson)return document.createElement('div');
+  const idx=LESSONS.findIndex(l=>l.id===id);
+  const done=isDone(id);
+  const note=st.notes[id]||'';
+
+  const el=document.createElement('div');
+  el.style.cssText='display:flex;flex-direction:column;height:100%;position:relative;z-index:1;animation:fi .22s ease';
+  el.innerHTML=`
+  <div style="display:flex;align-items:center;gap:9px;padding:max(12px,var(--st)) 13px 9px;flex-shrink:0;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--bdr)">
+    <button class="btn bg" style="padding:6px;font-size:18px;min-width:36px;min-height:36px" onclick="closeLesson()">←</button>
+    <div style="flex:1;min-width:0">
+      <p style="font-size:9px;color:var(--tx3);font-weight:900;font-family:var(--ff);text-transform:uppercase;letter-spacing:.08em">Lição ${lesson.id} de ${LESSONS.length}</p>
+      <p style="font-family:var(--ff);font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${lesson.title}</p>
+    </div>
+    ${done?'<span class="bdg bdn">✓ Feita</span>':''}
+  </div>
+  <div class="scr">
+    <div style="padding:13px">
+      <!-- Smart YT player: thumbnail → click to load embed, always link to YouTube -->
+      <div id="ytbox_${lesson.id}" class="ytwrap" style="margin-bottom:14px;cursor:pointer" onclick="loadYTPlayer(\'${lesson.embedId}\',\'ytbox_${lesson.id}\')">
+        <img src="https://img.youtube.com/vi/${lesson.embedId}/hqdefault.jpg"
+          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"
+          onerror="this.style.display=\'none\'"/>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+          <div style="width:66px;height:66px;background:rgba(220,38,38,.95);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 28px rgba(0,0,0,.55)">
+            <div style="width:0;height:0;border-top:15px solid transparent;border-bottom:15px solid transparent;border-left:24px solid white;margin-left:5px"></div>
+          </div>
+          <span style="font-family:var(--ff);font-size:12px;color:#fff;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.8)">Toque para assistir</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <a href="https://www.youtube.com/watch?v=${lesson.embedId}" target="_blank" rel="noopener noreferrer" class="btn bs" style="flex:1;font-size:11px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:5px">🔗 Abrir no YouTube</a>
+        <button onclick="loadYTPlayer(\'${lesson.embedId}\',\'ytbox_${lesson.id}\')" class="btn bp" style="flex:1;font-size:11px">📺 Carregar player</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:11px">
+        <span class="tg" style="background:rgba(20,184,166,.09);border-color:rgba(20,184,166,.17);color:var(--t3)">${lesson.tag}</span>
+        <span style="font-size:10px;color:var(--tx3)">⏱ ${lesson.duration}</span>
+      </div>
+      <h2 style="font-family:var(--ff);font-weight:900;font-size:18px;line-height:1.3;margin-bottom:12px">${lesson.title}</h2>
+      <div class="card" style="margin-bottom:10px">
+        <p class="sl" style="margin-bottom:7px">📄 Resumo rápido</p>
+        <p style="font-size:13px;color:var(--tx2);line-height:1.7">${lesson.summary}</p>
+      </div>
+      <div class="ins" style="margin-bottom:10px">
+        <p class="sl" style="margin-bottom:7px;color:var(--b5)">💡 Ideia principal</p>
+        <p style="font-family:var(--fs);font-size:14px;color:var(--tx1);line-height:1.7;font-style:italic">"${lesson.keyInsight}"</p>
+      </div>
+      <div class="apl" style="margin-bottom:16px">
+        <p class="sl" style="margin-bottom:7px;color:var(--g3)">🎯 Aplicação prática</p>
+        <p style="font-size:13px;color:var(--tx1);line-height:1.7">${lesson.apply}</p>
+      </div>
+      <div style="margin-bottom:16px">
+        <p class="sl" style="margin-bottom:8px">📝 Minhas anotações</p>
+        <textarea class="ta" id="nf_${lesson.id}" placeholder="Escreva suas reflexões, dúvidas e insights…" oninput="autoNote(${lesson.id},this.value)">${note}</textarea>
+        <p style="font-size:10px;color:var(--tx3);margin-top:5px" id="ns_${lesson.id}">${note?'✅ Salvo automaticamente':'💾 Salvo ao digitar'}</p>
+      </div>
+      ${done?`<div class="card" style="text-align:center;background:linear-gradient(135deg,rgba(20,184,166,.09),rgba(34,197,94,.06));border-color:rgba(20,184,166,.2);margin-bottom:11px"><p style="font-size:20px;margin-bottom:6px">🏆</p><p style="font-family:var(--ff);font-weight:800;font-size:13px;color:var(--t3)">Lição concluída!</p></div>`:
+      `<button class="btn bp bfull" style="font-size:13px;padding:13px;margin-bottom:11px" onclick="completeLesson(${lesson.id})">✅ Marcar como concluída</button>`}
+      <div style="display:flex;gap:7px">
+        ${idx>0?`<button class="btn bs" style="flex:1;font-size:11px" onclick="openLesson(${LESSONS[idx-1].id})">← Anterior</button>`:'<div style="flex:1"></div>'}
+        ${idx<LESSONS.length-1&&isUnlocked(idx+1)?`<button class="btn bs" style="flex:1;font-size:11px" onclick="openLesson(${LESSONS[idx+1].id})">Próxima →</button>`:'<div style="flex:1"></div>'}
+      </div>
+    </div>
+  </div>`;
+  return el;
+}
+
+// ── YouTube smart player loader ──
+function loadYTPlayer(videoId, boxId) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  // Replace entire box content with the iframe
+  box.style.cursor = 'default';
+  box.onclick = null;
+  box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + videoId +
+    '?autoplay=1&rel=0&modestbranding=1&playsinline=1" ' +
+    'title="Aula de estudo" frameborder="0" ' +
+    'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+    'allowfullscreen ' +
+    'style="position:absolute;inset:0;width:100%;height:100%;border-radius:var(--r)"></iframe>';
+}
+
+const nts={};
+function autoNote(id,val){clearTimeout(nts[id]);const s=document.getElementById(`ns_${id}`);if(s)s.textContent='💭 Digitando…';nts[id]=setTimeout(()=>{st.notes={...st.notes,[id]:val};saveSt();if(s)s.textContent='✅ Salvo automaticamente';},700);}
+
+function completeLesson(id){
+  if(isDone(id))return;
+  const msgs=['Continue assim! Você está evoluindo! 💪','Mais um passo na jornada! 🚀','Incrível! Consistência é seu superpoder 🔥','Cada lição é uma vitória real! 🏆','Seu ritmo está perfeito. Não pare! ⚡'];
+  const msg=msgs[Math.floor(Math.random()*msgs.length)];
+  setState({completed:[...st.completed,id],showCelebrate:true,celebrateMsg:msg});
+  toast(msg,'🎉');
+  setTimeout(()=>setState({showCelebrate:false}),2600);
+}
+
+// ══════════════════════════════════════════════════
+// BOTTOM NAV
+// ══════════════════════════════════════════════════
+const TABS=[
+  {id:'home',icon:'🏠',label:'Início'},
+  {id:'metodos',icon:'🧪',label:'Métodos'},
+  {id:'jornadas',icon:'🗺️',label:'Jornadas'},
+  {id:'progresso',icon:'📈',label:'Progresso'},
+  {id:'anotacoes',icon:'📝',label:'Notas'}
+];
+function buildNav(){
+  const nav=document.createElement('div');
+  nav.className='bnav';
+  nav.innerHTML=TABS.map(t=>`<div class="bi ${st.tab===t.id?'on':''}" onclick="setState({tab:'${t.id}'})"><div class="ic">${t.icon}</div><div class="lb">${t.label}</div><div class="bi-pip"></div></div>`).join('');
+  return nav;
+}
+
+// ══════════════════════════════════════════════════
+// COUNTDOWN
+// ══════════════════════════════════════════════════
+const cdI={};
+function startCD(elId,tms){clearInterval(cdI[elId]);cdI[elId]=setInterval(()=>{const e=document.getElementById(elId);if(!e){clearInterval(cdI[elId]);return;}const ms=Math.max(0,tms-Date.now());e.textContent=msCD(ms);if(ms===0){clearInterval(cdI[elId]);render();toast('Nova lição liberada! 🎉','🔓');}},15000);}
+setInterval(()=>{const nli=nextLkIdx();if(nli===null)return;const e=document.getElementById('hcd');if(e){const ms=Math.max(0,st.unlockTimes[nli]-Date.now());e.textContent=msCD(ms);if(ms===0){render();toast('Nova lição liberada! 🔓','🎉');}}},30000);
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+render();
+</script>
+</body>
+</html>
